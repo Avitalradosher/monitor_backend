@@ -1,0 +1,2047 @@
+{
+  "version": 1,
+  "sections": [
+    {
+      "id": "demographics",
+      "title": "שאלון דמוגרפי ורקע רפואי",
+      "opening_only": true,
+      "instructions": [],
+      "fields": [
+        {
+          "key": "",
+          "label": "פרטים אישיים",
+          "type": "heading",
+          "label_en": "Personal information"
+        },
+        {
+          "key": "Dem01",
+          "label": "מספר משתתף (יוקצה על ידי הצוות)",
+          "type": "metadata",
+          "source": "participant_code",
+          "label_en": "Participant number (assigned by the research team)"
+        },
+        {
+          "key": "Dem02",
+          "label": "תאריך מילוי השאלון",
+          "type": "metadata",
+          "source": "recorded_at",
+          "label_en": "Date the questionnaire was completed"
+        },
+        {
+          "key": "Dem03",
+          "label": "גיל",
+          "type": "integer",
+          "label_en": "Age"
+        },
+        {
+          "key": "Dem04",
+          "label": "מגדר",
+          "type": "choice",
+          "options": [
+            "זכר",
+            "נקבה",
+            "אחר / מעדיף/ה לא לענות"
+          ],
+          "label_en": "Gender",
+          "options_en": [
+            "Male",
+            "Female",
+            "Other / Prefer not to answer"
+          ]
+        },
+        {
+          "key": "Dem05",
+          "label": "יד דומיננטית",
+          "type": "choice",
+          "options": [
+            "ימין",
+            "שמאל",
+            "שתי הידיים"
+          ],
+          "label_en": "Dominant hand",
+          "options_en": [
+            "Right",
+            "Left",
+            "Both hands"
+          ]
+        },
+        {
+          "key": "Dem06",
+          "label": "מצב משפחתי",
+          "type": "choice",
+          "options": [
+            "רווק/ה",
+            "נשוי/אה / בזוגיות",
+            "גרוש/ה",
+            "אלמן/ה"
+          ],
+          "label_en": "Marital status",
+          "options_en": [
+            "Single",
+            "Married / In a relationship",
+            "Divorced",
+            "Widowed"
+          ]
+        },
+        {
+          "key": "Dem07",
+          "label": "השכלה (שנות לימוד / תואר אחרון)",
+          "type": "text",
+          "label_en": "Education (years of schooling or highest degree)"
+        },
+        {
+          "key": "Dem08",
+          "label": "מצב תעסוקתי",
+          "type": "choice",
+          "options": [
+            "עובד/ת במשרה מלאה",
+            "עובד/ת במשרה חלקית",
+            "לא עובד/ת עקב הכאב",
+            "לא עובד/ת מסיבה אחרת",
+            "בפנסיה",
+            "סטודנט/ית"
+          ],
+          "label_en": "Employment status",
+          "options_en": [
+            "Employed full-time",
+            "Employed part-time",
+            "Not working because of pain",
+            "Not working for another reason",
+            "Retired",
+            "Student"
+          ]
+        },
+        {
+          "key": "",
+          "label": "רקע רפואי - כאב כרוני",
+          "type": "heading",
+          "label_en": "Medical background — chronic pain"
+        },
+        {
+          "key": "Dem09",
+          "label": "האם את/ה חווה כאב כרוני (כאב שנמשך 3 חודשים או יותר)?",
+          "type": "choice",
+          "options": [
+            "כן",
+            "לא"
+          ],
+          "label_en": "Do you experience chronic pain (pain lasting three months or longer)?",
+          "options_en": [
+            "Yes",
+            "No"
+          ]
+        },
+        {
+          "key": "Dem10",
+          "label": "מזה כמה זמן את/ה סובל/ת מהכאב הכרוני? (שנים/חודשים)",
+          "type": "text",
+          "when": {
+            "field": "Dem09",
+            "values": [
+              0
+            ]
+          },
+          "label_en": "How long have you had chronic pain? (Years or months)"
+        },
+        {
+          "key": "Dem11",
+          "label": "האם קיבלת אבחנה רשמית מרופא/ה עבור הכאב?",
+          "type": "choice",
+          "options": [
+            "כן",
+            "לא"
+          ],
+          "label_en": "Have you received a formal diagnosis for your pain from a physician?",
+          "options_en": [
+            "Yes",
+            "No"
+          ]
+        },
+        {
+          "key": "Dem12",
+          "label": "אבחנה עיקרית (אם קיבלת)",
+          "type": "choice",
+          "options": [
+            "כאב גב תחתון כרוני",
+            "פיברומיאלגיה",
+            "אחר"
+          ],
+          "when": {
+            "field": "Dem11",
+            "values": [
+              0
+            ]
+          },
+          "label_en": "Primary diagnosis (if you received one)",
+          "options_en": [
+            "Chronic lower back pain",
+            "Fibromyalgia",
+            "Other"
+          ]
+        },
+        {
+          "key": "Dem12Detail",
+          "label": "אבחנה אחרת",
+          "type": "text",
+          "when": {
+            "field": "Dem12",
+            "values": [
+              2
+            ]
+          },
+          "label_en": "Other diagnosis"
+        },
+        {
+          "key": "Dem13",
+          "label": "תרופות נוכחיות לכאב (שמות/סוגים)",
+          "type": "text",
+          "optional": true,
+          "label_en": "Current pain medications (names or types)"
+        },
+        {
+          "key": "Dem14",
+          "label": "תרופות נוספות באופן קבוע (לא קשורות לכאב)",
+          "type": "text",
+          "optional": true,
+          "label_en": "Other medications you take regularly (unrelated to pain)"
+        },
+        {
+          "key": "Dem15",
+          "label": "טיפולים נוספים שאת/ה מקבל/ת כרגע (פיזיותרפיה, פסיכותרפיה וכו')",
+          "type": "text",
+          "optional": true,
+          "label_en": "Other treatments you are currently receiving (physical therapy, psychotherapy, etc.)"
+        },
+        {
+          "key": "",
+          "label": "מצבים רפואיים נלווים",
+          "type": "heading",
+          "label_en": "Other medical conditions"
+        },
+        {
+          "key": "Dem16",
+          "label": "האם אובחנת עם אחד מהבאים? (ניתן לסמן יותר מאחד)",
+          "type": "multi",
+          "options": [
+            "מחלת לב/הפרעת קצב",
+            "יתר לחץ דם",
+            "סוכרת",
+            "חרדה/דיכאון",
+            "הפרעת שינה",
+            "אחר",
+            "אף אחד מהנ\"ל"
+          ],
+          "exclusive": 6,
+          "label_en": "Have you been diagnosed with any of the following? (Select all that apply.)",
+          "options_en": [
+            "Heart disease or heart rhythm disorder",
+            "High blood pressure",
+            "Diabetes",
+            "Anxiety or depression",
+            "Sleep disorder",
+            "Other",
+            "None of the above"
+          ]
+        },
+        {
+          "key": "Dem16Detail",
+          "label": "מצב רפואי אחר",
+          "type": "text",
+          "when": {
+            "field": "Dem16",
+            "values": [
+              5
+            ]
+          },
+          "label_en": "Other medical condition"
+        },
+        {
+          "key": "",
+          "label": "גורמים רלוונטיים למדידת הדופק",
+          "type": "heading",
+          "label_en": "Factors relevant to heart rate measurement"
+        },
+        {
+          "key": "Dem17",
+          "label": "האם את/ה מעשן/ת?",
+          "type": "choice",
+          "options": [
+            "כן, כמה ליום",
+            "לא",
+            "הפסקתי בעבר"
+          ],
+          "label_en": "Do you smoke?",
+          "options_en": [
+            "Yes",
+            "No",
+            "I used to smoke"
+          ]
+        },
+        {
+          "key": "Dem17Detail",
+          "label": "כמה ליום?",
+          "type": "integer",
+          "when": {
+            "field": "Dem17",
+            "values": [
+              0
+            ]
+          },
+          "label_en": "How many per day?"
+        },
+        {
+          "key": "Dem18",
+          "label": "צריכת קפאין ביום רגיל (כוסות קפה/תה/משקאות אנרגיה)",
+          "type": "text",
+          "label_en": "Caffeine intake on a typical day (cups of coffee or tea, or energy drinks)"
+        },
+        {
+          "key": "Dem19",
+          "label": "האם את/ה מתאמן/ת באופן קבוע?",
+          "type": "choice",
+          "options": [
+            "כן, כמה פעמים בשבוע",
+            "לא"
+          ],
+          "label_en": "Do you exercise regularly?",
+          "options_en": [
+            "Yes",
+            "No"
+          ]
+        },
+        {
+          "key": "Dem19Detail",
+          "label": "כמה פעמים בשבוע?",
+          "type": "integer",
+          "when": {
+            "field": "Dem19",
+            "values": [
+              0
+            ]
+          },
+          "label_en": "How many times per week?"
+        },
+        {
+          "key": "Dem20",
+          "label": "שעות שינה ממוצעות בלילה",
+          "type": "text",
+          "label_en": "Average hours of sleep per night"
+        },
+        {
+          "key": "",
+          "label": "פרטי המכשיר הנייד",
+          "type": "heading",
+          "label_en": "Mobile device details"
+        },
+        {
+          "key": "Dem21",
+          "label": "סוג הטלפון הנייד",
+          "type": "choice",
+          "options": [
+            "iPhone",
+            "Android"
+          ],
+          "label_en": "Type of mobile phone",
+          "options_en": [
+            "iPhone",
+            "Android"
+          ]
+        },
+        {
+          "key": "Dem21Detail",
+          "label": "דגם הטלפון",
+          "type": "text",
+          "when": {
+            "field": "Dem21",
+            "values": [
+              0,
+              1
+            ]
+          },
+          "label_en": "Phone model"
+        },
+        {
+          "key": "Dem22",
+          "label": "גרסת מערכת הפעלה (אם ידועה)",
+          "type": "text",
+          "optional": true,
+          "label_en": "Operating system version (if known)"
+        }
+      ],
+      "title_en": "Demographic and medical background questionnaire",
+      "instructions_en": []
+    },
+    {
+      "id": "nrs",
+      "title": "NRS — סולם דירוג מספרי לכאב",
+      "opening_only": false,
+      "instructions": [
+        "0 = אין כאב     |     10 = הכאב הגרוע ביותר שניתן לדמיין"
+      ],
+      "fields": [
+        {
+          "key": "NrsPain",
+          "label": "אנא דרג/י את עוצמת הכאב שלך כרגע, כאשר 0 = אין כאב כלל ו-10 = הכאב הגרוע ביותר שניתן לדמיין.",
+          "type": "scale",
+          "min": 0,
+          "max": 10,
+          "label_en": "Please rate your pain intensity right now, where 0 means no pain at all and 10 means the worst pain you can imagine."
+        }
+      ],
+      "title_en": "NRS — Numeric Rating Scale for Pain",
+      "instructions_en": [
+        "0 = No pain | 10 = The worst pain imaginable"
+      ]
+    },
+    {
+      "id": "bpi",
+      "title": "BPI — שאלון כאב",
+      "opening_only": false,
+      "instructions": [
+        "במהלך חיינו, רובנו חווים כאב מדי פעם (כגון כאבי ראש קלים, נקעים, וכאבי שיניים). האם היה לך כאב היום מעבר לסוגים אלו של כאבי יום-יום?"
+      ],
+      "fields": [
+        {
+          "key": "Bpi01",
+          "label": "האם היה לך כאב היום מעבר לסוגים אלו של כאבי יום-יום?",
+          "type": "choice",
+          "options": [
+            "כן",
+            "לא"
+          ],
+          "label_en": "Have you had pain today other than these everyday kinds of pain?",
+          "options_en": [
+            "Yes",
+            "No"
+          ]
+        },
+        {
+          "key": "Bpi02",
+          "label": "דיאגרמת גוף — סמן/י בצללית את אזורי הכאב, שים/י X על האזור הכואב ביותר",
+          "type": "body",
+          "optional": true,
+          "required_when": {
+            "field": "Bpi01",
+            "values": [
+              0
+            ]
+          },
+          "label_en": "Body diagram — Mark the painful areas on the figure. Mark the most painful area with an X."
+        },
+        {
+          "key": "Bpi03",
+          "label": "אנא דרג/י את הכאב בעוצמה הגבוהה ביותר שלו ב-24 השעות האחרונות",
+          "type": "scale",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "caption": "NRS 0–10 (0=ללא כאב, 10=הכאב החמור ביותר)",
+          "label_en": "Please rate your pain at its worst in the last 24 hours.",
+          "caption_en": "0 = No pain, 10 = The worst pain imaginable"
+        },
+        {
+          "key": "Bpi04",
+          "label": "אנא דרג/י את הכאב בעוצמה הנמוכה ביותר שלו ב-24 השעות האחרונות",
+          "type": "scale",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "caption": "NRS 0–10",
+          "label_en": "Please rate your pain at its least severe in the last 24 hours.",
+          "caption_en": "0 = No pain, 10 = The worst pain imaginable"
+        },
+        {
+          "key": "Bpi05",
+          "label": "אנא דרג/י את הכאב בממוצע",
+          "type": "scale",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "caption": "NRS 0–10",
+          "label_en": "Please rate your pain on average.",
+          "caption_en": "0 = No pain, 10 = The worst pain imaginable"
+        },
+        {
+          "key": "Bpi06",
+          "label": "אנא דרג/י את הכאב כרגע",
+          "type": "scale",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "caption": "NRS 0–10",
+          "label_en": "Please rate your pain right now.",
+          "caption_en": "0 = No pain, 10 = The worst pain imaginable"
+        },
+        {
+          "key": "Bpi07",
+          "label": "אילו טיפולים או תרופות את/ה מקבל/ת לכאב שלך?",
+          "type": "text",
+          "optional": true,
+          "label_en": "What treatments or medications are you receiving for your pain?"
+        },
+        {
+          "key": "Bpi08",
+          "label": "ב-24 השעות האחרונות, כמה הקלה סיפקו הטיפולים או התרופות? (0%=ללא הקלה, 100%=הקלה מלאה)",
+          "type": "scale",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "caption": "סולם % 0–100",
+          "label_en": "In the last 24 hours, how much relief did your treatments or medications provide? (0% = no relief, 100% = complete relief)",
+          "caption_en": "0% = No relief, 100% = Complete relief"
+        },
+        {
+          "key": "",
+          "label": "הקף/י את המספר המתאר כיצד, ב-24 השעות האחרונות, הכאב הפריע ל:",
+          "type": "heading",
+          "label_en": "Select the number that describes how, during the last 24 hours, pain interfered with:"
+        },
+        {
+          "key": "Bpi09A",
+          "label": "פעילות כללית",
+          "type": "scale",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "caption": "NRS 0–10 (0=לא מפריע, 10=מפריע באופן מוחלט)",
+          "label_en": "General activity",
+          "caption_en": "0 = Does not interfere, 10 = Interferes completely"
+        },
+        {
+          "key": "Bpi09B",
+          "label": "מצב רוח",
+          "type": "scale",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "caption": "NRS 0–10 (0=לא מפריע, 10=מפריע באופן מוחלט)",
+          "label_en": "Mood",
+          "caption_en": "0 = Does not interfere, 10 = Interferes completely"
+        },
+        {
+          "key": "Bpi09C",
+          "label": "יכולת הליכה",
+          "type": "scale",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "caption": "NRS 0–10 (0=לא מפריע, 10=מפריע באופן מוחלט)",
+          "label_en": "Walking ability",
+          "caption_en": "0 = Does not interfere, 10 = Interferes completely"
+        },
+        {
+          "key": "Bpi09D",
+          "label": "עבודה רגילה (כולל עבודה מחוץ לבית ועבודות בית)",
+          "type": "scale",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "caption": "NRS 0–10 (0=לא מפריע, 10=מפריע באופן מוחלט)",
+          "label_en": "Normal work (including work outside the home and housework)",
+          "caption_en": "0 = Does not interfere, 10 = Interferes completely"
+        },
+        {
+          "key": "Bpi09E",
+          "label": "מערכות יחסים עם אנשים אחרים",
+          "type": "scale",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "caption": "NRS 0–10 (0=לא מפריע, 10=מפריע באופן מוחלט)",
+          "label_en": "Relationships with other people",
+          "caption_en": "0 = Does not interfere, 10 = Interferes completely"
+        },
+        {
+          "key": "Bpi09F",
+          "label": "שינה",
+          "type": "scale",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "caption": "NRS 0–10 (0=לא מפריע, 10=מפריע באופן מוחלט)",
+          "label_en": "Sleep",
+          "caption_en": "0 = Does not interfere, 10 = Interferes completely"
+        },
+        {
+          "key": "Bpi09G",
+          "label": "ההנאה מהחיים",
+          "type": "scale",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "caption": "NRS 0–10 (0=לא מפריע, 10=מפריע באופן מוחלט)",
+          "label_en": "Enjoyment of life",
+          "caption_en": "0 = Does not interfere, 10 = Interferes completely"
+        }
+      ],
+      "title_en": "BPI — Brief Pain Inventory",
+      "instructions_en": [
+        "Throughout our lives, most of us experience pain from time to time, such as a mild headache, a sprain, or a toothache. Have you had pain today other than these everyday kinds of pain?"
+      ]
+    },
+    {
+      "id": "stai_state",
+      "title": "STAI — חלק א׳ — מדידת חרדה תגובתית (State)",
+      "opening_only": false,
+      "instructions": [
+        "להלן מספר משפטים, בהם משתמשים אנשים כדי לתאר את עצמם. קרא/י כל משפט וסמן/י את התשובה הנראית לך כמתארת בצורה הטובה ביותר את רגשותיך ברגע זה. אין כאן תשובה נכונה או לא נכונה; תן/י את התשובה המדויקת ביותר, המתארת את רגשותייך כעת.",
+        "סולם תשובה: 1=כלל לא, 2=במקצת, 3=בינונית, 4=מאוד"
+      ],
+      "fields": [
+        {
+          "key": "StaiState01",
+          "label": "אני מרגיש שלו/ה",
+          "type": "scale",
+          "min": 1,
+          "max": 4,
+          "label_en": "I feel calm."
+        },
+        {
+          "key": "StaiState02",
+          "label": "שום דבר לא מאיים עלי",
+          "type": "scale",
+          "min": 1,
+          "max": 4,
+          "label_en": "Nothing threatens me."
+        },
+        {
+          "key": "StaiState03",
+          "label": "אני דרוך/ה",
+          "type": "scale",
+          "min": 1,
+          "max": 4,
+          "label_en": "I feel on edge."
+        },
+        {
+          "key": "StaiState04",
+          "label": "אני מרגיש/ה מתוח/ה",
+          "type": "scale",
+          "min": 1,
+          "max": 4,
+          "label_en": "I feel tense."
+        },
+        {
+          "key": "StaiState05",
+          "label": "אני מרגיש רגוע/ה",
+          "type": "scale",
+          "min": 1,
+          "max": 4,
+          "label_en": "I feel relaxed."
+        },
+        {
+          "key": "StaiState06",
+          "label": "אני מרגיש/ה מוטרד/ת",
+          "type": "scale",
+          "min": 1,
+          "max": 4,
+          "label_en": "I feel troubled."
+        },
+        {
+          "key": "StaiState07",
+          "label": "אני חושש/ת עכשיו מאסונות שעלולים להתרחש",
+          "type": "scale",
+          "min": 1,
+          "max": 4,
+          "label_en": "I am worried right now that something terrible might happen."
+        },
+        {
+          "key": "StaiState08",
+          "label": "אני מרגיש/ה שביעות רצון",
+          "type": "scale",
+          "min": 1,
+          "max": 4,
+          "label_en": "I feel satisfied."
+        },
+        {
+          "key": "StaiState09",
+          "label": "אני מרגיש/ה מבוהל/ת",
+          "type": "scale",
+          "min": 1,
+          "max": 4,
+          "label_en": "I feel frightened."
+        },
+        {
+          "key": "StaiState10",
+          "label": "אני חש/ה בנוח",
+          "type": "scale",
+          "min": 1,
+          "max": 4,
+          "label_en": "I feel at ease."
+        },
+        {
+          "key": "StaiState11",
+          "label": "אני מרגיש/ה בטוח/ה בעצמי",
+          "type": "scale",
+          "min": 1,
+          "max": 4,
+          "label_en": "I feel self-confident."
+        },
+        {
+          "key": "StaiState12",
+          "label": "אני מרגיש/ה עצבני/ת",
+          "type": "scale",
+          "min": 1,
+          "max": 4,
+          "label_en": "I feel nervous."
+        },
+        {
+          "key": "StaiState13",
+          "label": "אני מרגיש/ה חרד/ה",
+          "type": "scale",
+          "min": 1,
+          "max": 4,
+          "label_en": "I feel anxious."
+        },
+        {
+          "key": "StaiState14",
+          "label": "אני מרגיש/ה חסר/ת יכולת להחליט",
+          "type": "scale",
+          "min": 1,
+          "max": 4,
+          "label_en": "I feel unable to make up my mind."
+        },
+        {
+          "key": "StaiState15",
+          "label": "אני רגוע/ה",
+          "type": "scale",
+          "min": 1,
+          "max": 4,
+          "label_en": "I feel relaxed."
+        },
+        {
+          "key": "StaiState16",
+          "label": "אני חש/ה סיפוק",
+          "type": "scale",
+          "min": 1,
+          "max": 4,
+          "label_en": "I feel content."
+        },
+        {
+          "key": "StaiState17",
+          "label": "אני מודאג/ת",
+          "type": "scale",
+          "min": 1,
+          "max": 4,
+          "label_en": "I feel worried."
+        },
+        {
+          "key": "StaiState18",
+          "label": "אני חש/ה בלבול",
+          "type": "scale",
+          "min": 1,
+          "max": 4,
+          "label_en": "I feel confused."
+        },
+        {
+          "key": "StaiState19",
+          "label": "אני חש/ה יציבות",
+          "type": "scale",
+          "min": 1,
+          "max": 4,
+          "label_en": "I feel steady."
+        },
+        {
+          "key": "StaiState20",
+          "label": "יש לי הרגשה נעימה",
+          "type": "scale",
+          "min": 1,
+          "max": 4,
+          "label_en": "I have a pleasant feeling."
+        }
+      ],
+      "title_en": "STAI — Part A: State anxiety",
+      "instructions_en": [
+        "Below are statements people use to describe themselves. Read each statement and choose the answer that best describes how you feel right now. There are no right or wrong answers. Choose the answer that most accurately describes your current feelings.",
+        "Response scale: 1 = Not at all, 2 = Somewhat, 3 = Moderately, 4 = Very much."
+      ]
+    },
+    {
+      "id": "stai_trait",
+      "title": "STAI — חלק ב׳ — מדידת חרדה אישיותית (Trait)",
+      "opening_only": false,
+      "instructions": [
+        "להלן מספר משפטים נוספים. סמן/י את התשובה המתארת בצורה הטובה ביותר את רגשותיך בדרך כלל.",
+        "סולם תשובה: 1=כמעט אף פעם, 2=לעיתים, 3=לפעמים קרובות, 4=כמעט תמיד"
+      ],
+      "fields": [
+        {
+          "key": "StaiTrait21",
+          "label": "יש לי הרגשה נעימה",
+          "type": "scale",
+          "min": 1,
+          "max": 4,
+          "label_en": "I have a pleasant feeling."
+        },
+        {
+          "key": "StaiTrait22",
+          "label": "אני מרגיש/ה עצבני/ת וקצר/ת רוח",
+          "type": "scale",
+          "min": 1,
+          "max": 4,
+          "label_en": "I feel nervous and short-tempered."
+        },
+        {
+          "key": "StaiTrait23",
+          "label": "אני בקלות יכול/ה לבכות",
+          "type": "scale",
+          "min": 1,
+          "max": 4,
+          "label_en": "I can easily cry."
+        },
+        {
+          "key": "StaiTrait24",
+          "label": "הייתי רוצה להיות מאושר/ת כמו שאחרים נראים",
+          "type": "scale",
+          "min": 1,
+          "max": 4,
+          "label_en": "I would like to be as happy as others seem to be."
+        },
+        {
+          "key": "StaiTrait25",
+          "label": "אני כישלון",
+          "type": "scale",
+          "min": 1,
+          "max": 4,
+          "label_en": "I am a failure."
+        },
+        {
+          "key": "StaiTrait26",
+          "label": "אני מרגיש/ה נינוח/ה",
+          "type": "scale",
+          "min": 1,
+          "max": 4,
+          "label_en": "I feel at ease."
+        },
+        {
+          "key": "StaiTrait27",
+          "label": "אני רגוע/ה, קר/ת רוח ושולט/ת בעצמי",
+          "type": "scale",
+          "min": 1,
+          "max": 4,
+          "label_en": "I am calm, cool, and collected."
+        },
+        {
+          "key": "StaiTrait28",
+          "label": "אני מרגיש/ה שאינני מסוגל/ת להתגבר על הקשיים ההולכים ונערמים בדרכי",
+          "type": "scale",
+          "min": 1,
+          "max": 4,
+          "label_en": "I feel unable to overcome the difficulties piling up in my way."
+        },
+        {
+          "key": "StaiTrait29",
+          "label": "אני מודאג/ת יותר מדי בגלל דבר שבעצם אינו חשוב",
+          "type": "scale",
+          "min": 1,
+          "max": 4,
+          "label_en": "I worry too much about something that is really unimportant."
+        },
+        {
+          "key": "StaiTrait30",
+          "label": "אני מאושר/ת",
+          "type": "scale",
+          "min": 1,
+          "max": 4,
+          "label_en": "I am happy."
+        },
+        {
+          "key": "StaiTrait31",
+          "label": "יש לי מחשבות טורדניות",
+          "type": "scale",
+          "min": 1,
+          "max": 4,
+          "label_en": "I have intrusive thoughts."
+        },
+        {
+          "key": "StaiTrait32",
+          "label": "חסר לי בטחון עצמי",
+          "type": "scale",
+          "min": 1,
+          "max": 4,
+          "label_en": "I lack self-confidence."
+        },
+        {
+          "key": "StaiTrait33",
+          "label": "אני מרגיש/ה בטוח/ה",
+          "type": "scale",
+          "min": 1,
+          "max": 4,
+          "label_en": "I feel confident."
+        },
+        {
+          "key": "StaiTrait34",
+          "label": "אני משתדל/ת להימנע מסיטואציות קריטיות ומקשיים",
+          "type": "scale",
+          "min": 1,
+          "max": 4,
+          "label_en": "I try to avoid critical situations and difficulties."
+        },
+        {
+          "key": "StaiTrait35",
+          "label": "אני מרגיש/ה חסר/ת תועלת",
+          "type": "scale",
+          "min": 1,
+          "max": 4,
+          "label_en": "I feel useless."
+        },
+        {
+          "key": "StaiTrait36",
+          "label": "אני חש/ה סיפוק",
+          "type": "scale",
+          "min": 1,
+          "max": 4,
+          "label_en": "I feel content."
+        },
+        {
+          "key": "StaiTrait37",
+          "label": "מחשבה מסוימת, בלתי חשובה, מתרוצצת בראשי ומטרידה אותי",
+          "type": "scale",
+          "min": 1,
+          "max": 4,
+          "label_en": "An unimportant thought keeps running through my mind and bothers me."
+        },
+        {
+          "key": "StaiTrait38",
+          "label": "אני מקבל/ת אכזבות בצורה כל-כך חריפה שאינני מסוגל/ת להרחיק אותן ממחשבתי",
+          "type": "scale",
+          "min": 1,
+          "max": 4,
+          "label_en": "I take disappointments so hard that I cannot put them out of my mind."
+        },
+        {
+          "key": "StaiTrait39",
+          "label": "אני אדם יציב",
+          "type": "scale",
+          "min": 1,
+          "max": 4,
+          "label_en": "I am a steady person."
+        },
+        {
+          "key": "StaiTrait40",
+          "label": "כאשר אני חושב/ת על הדברים המעניינים והמעסיקים אותי בזמן האחרון, אני נכנס/ת למתח ולאי שקט",
+          "type": "scale",
+          "min": 1,
+          "max": 4,
+          "label_en": "When I think about things that have been on my mind lately, I become tense and restless."
+        }
+      ],
+      "title_en": "STAI — Part B: Trait anxiety",
+      "instructions_en": [
+        "Below are some more statements. Choose the answer that best describes how you generally feel.",
+        "Response scale: 1 = Almost never, 2 = Sometimes, 3 = Often, 4 = Almost always."
+      ]
+    },
+    {
+      "id": "pcs",
+      "title": "PCS — נטייה לקטסטרופיזציה של כאב",
+      "opening_only": false,
+      "instructions": [
+        "כולם חווים כאב בנקודה כלשהי בחייהם. חוויות אלה עשויות לכלול כאבי ראש, כאבי שיניים, או כאבים בשרירים ובמפרקים. אנו מעוניינים בסוגי המחשבות והרגשות שלך בזמן שאתה חווה כאב. בהמשך רשומים 13 משפטים המתארים מחשבות ורגשות שעשויות להיות קשורות לכאב. אנא סמן בהתאם למידה בה יש לך את המחשבות והרגשות הללו כשאתה חווה כאב.",
+        "סולם תשובה: 1=אף פעם לא, 2=במידה מועטה, 3=במידה מתונה, 4=במידה רבה, 5=כל הזמן"
+      ],
+      "fields": [
+        {
+          "key": "Pcs01",
+          "label": "אני מרגיש שאיני יכול להמשיך יותר",
+          "type": "scale",
+          "min": 1,
+          "max": 5,
+          "label_en": "I feel I cannot go on."
+        },
+        {
+          "key": "Pcs02",
+          "label": "זה נורא, ואני חושב שזה לעולם לא ישתפר",
+          "type": "scale",
+          "min": 1,
+          "max": 5,
+          "label_en": "It is terrible, and I think it will never get better."
+        },
+        {
+          "key": "Pcs03",
+          "label": "אני דואג כל הזמן האם הכאב יפסק",
+          "type": "scale",
+          "min": 1,
+          "max": 5,
+          "label_en": "I worry all the time about whether the pain will stop."
+        },
+        {
+          "key": "Pcs04",
+          "label": "זה איום ואני מרגיש שזה מציף אותי",
+          "type": "scale",
+          "min": 1,
+          "max": 5,
+          "label_en": "It is awful, and I feel overwhelmed."
+        },
+        {
+          "key": "Pcs05",
+          "label": "אני מרגיש שאיני יכול לעמוד בזה יותר",
+          "type": "scale",
+          "min": 1,
+          "max": 5,
+          "label_en": "I feel I cannot stand it anymore."
+        },
+        {
+          "key": "Pcs06",
+          "label": "אני תוהה האם משהו רציני יקרה",
+          "type": "scale",
+          "min": 1,
+          "max": 5,
+          "label_en": "I wonder whether something serious will happen."
+        },
+        {
+          "key": "Pcs07",
+          "label": "אני מפחד שהכאב יהיה גרוע יותר",
+          "type": "scale",
+          "min": 1,
+          "max": 5,
+          "label_en": "I am afraid the pain will get worse."
+        },
+        {
+          "key": "Pcs08",
+          "label": "אני חושב כמה אני רוצה שהכאב יפסק",
+          "type": "scale",
+          "min": 1,
+          "max": 5,
+          "label_en": "I think about how much I want the pain to stop."
+        },
+        {
+          "key": "Pcs09",
+          "label": "אני מאד רוצה שהכאב יעזוב אותי",
+          "type": "scale",
+          "min": 1,
+          "max": 5,
+          "label_en": "I really want the pain to leave me alone."
+        },
+        {
+          "key": "Pcs10",
+          "label": "אני לא יכול להפסיק לחשוב על הכאב",
+          "type": "scale",
+          "min": 1,
+          "max": 5,
+          "label_en": "I cannot stop thinking about the pain."
+        },
+        {
+          "key": "Pcs11",
+          "label": "כל הזמן אני חושב עד כמה זה כואב לי",
+          "type": "scale",
+          "min": 1,
+          "max": 5,
+          "label_en": "I keep thinking about how much it hurts."
+        },
+        {
+          "key": "Pcs12",
+          "label": "אין שום דבר שאני יכול לעשות כדי להחליש את עצמת הכאב",
+          "type": "scale",
+          "min": 1,
+          "max": 5,
+          "label_en": "There is nothing I can do to reduce the intensity of the pain."
+        },
+        {
+          "key": "Pcs13",
+          "label": "אני חושב על התנסויות כואבות אחרות",
+          "type": "scale",
+          "min": 1,
+          "max": 5,
+          "label_en": "I think about other painful experiences."
+        }
+      ],
+      "title_en": "PCS — Pain Catastrophizing Scale",
+      "instructions_en": [
+        "Everyone experiences pain at some point in their lives. These experiences may include headaches, toothaches, or pain in the muscles or joints. We are interested in the kinds of thoughts and feelings you have when you experience pain. Below are 13 statements describing thoughts and feelings that may be related to pain. Indicate the extent to which you have each of these thoughts and feelings when you experience pain.",
+        "Response scale: 1 = Never, 2 = To a slight degree, 3 = To a moderate degree, 4 = To a great degree, 5 = All the time."
+      ]
+    },
+    {
+      "id": "srq",
+      "title": "SRQ-IS — וויסות חושי",
+      "opening_only": true,
+      "instructions": [
+        "בשאלון מתוארים מצבים יום-יומיים אליהם אנו מתייחסים ככאלה שמהנים אותנו, מפריעים לנו, או אף אחד מאלה. נא לסמן את עוצמת תגובתך למצבים אלה בסולם מספרי העולה מ-1 ל-5, כש-1 מציין רמה נמוכה ביותר, ו-5 מציין את הרמה הגבוהה ביותר. במידה ולא התנסית במצב המתואר, נא להקיף את הספרה 0.",
+        "נא לשים לב שבחלק מהמצבים מובאות מספר אפשרויות, במקרים אלו יש להקיף את האפשרות אליה התיחסת בתשובתך.",
+        "סולם תשובה: 0 = לא התנסיתי | 1 = בכלל לא | 2 | 3 | 4 | 5 = מאוד",
+        "הסברים נלווים לשאלון",
+        "• עקצוץ = עקיצות עדינות",
+        "• רעש חיכוך = רעש שפשוף",
+        "• נוף חד-גוני = נוף לא משתנה",
+        "• תאורה מרצדת = תאורה מהבהבת באופן לא סדיר",
+        "• תריסים מוגפים = תריסים סגורים"
+      ],
+      "fields": [
+        {
+          "key": "Srq01",
+          "label": "אני נהנה.ית לשהות במקום עם אור חזק",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "I enjoy being in places with bright light."
+        },
+        {
+          "key": "Srq02",
+          "label": "מפריע לי לשהות בסביבה חשוכה/לא מוארת (לדוגמא, להשאיר בבית תריסים מוגפים במהלך היום)",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "It bothers me to be in a dark or poorly lit setting, such as a home with the shutters pulled down during the day."
+        },
+        {
+          "key": "Srq03",
+          "label": "אני נהנה.ית לשהות במקום עם תאורה מרצדת (כגון: טלויזיה מרצדת, חדר מואר בניאון מרצד)",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "I enjoy being in places with flickering light, such as a flickering television or a room lit by fluorescent lights."
+        },
+        {
+          "key": "Srq04",
+          "label": "אני נהנה.ית להסתכל על דברים שנעים במהירות",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "I enjoy watching things that move quickly."
+        },
+        {
+          "key": "Srq05",
+          "label": "מפריע לי לנסוע בסביבה שבה הנוף חד-גוני",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "It bothers me to travel through monotonous scenery."
+        },
+        {
+          "key": "Srq06",
+          "label": "מפריע לי לצפות בטלויזיה/מחשב בחדר מואר",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "It bothers me to watch television or use a computer in a brightly lit room."
+        },
+        {
+          "key": "Srq06Option",
+          "label": "לאיזו אפשרות התייחסת בתשובה?",
+          "type": "choice",
+          "options": [
+            "טלויזיה",
+            "מחשב"
+          ],
+          "when": {
+            "field": "Srq06",
+            "values": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "label_en": "Which option were you referring to in your answer?",
+          "options_en": [
+            "Television",
+            "Computer"
+          ]
+        },
+        {
+          "key": "Srq07",
+          "label": "מפריע לי רעש חיכוך של שני גושי קל-קר",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "It bothers me to hear two pieces of Styrofoam rubbing together."
+        },
+        {
+          "key": "Srq08",
+          "label": "אני נהנה.ית מרעש חריקה על זכוכית",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "I enjoy the sound of scraping on glass."
+        },
+        {
+          "key": "Srq09",
+          "label": "אני נהנה.ית מרעשים חזקים (כגון: שואב אבק, עבודות בנייה)",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "I enjoy loud noises, such as vacuum cleaners or construction work."
+        },
+        {
+          "key": "Srq10",
+          "label": "אני נהנה.ית מרעשים פתאומיים (כגון: טריקת דלת, נביחה, רעם, חריקת בלמים)",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "I enjoy sudden noises, such as a door slamming, a dog barking, thunder, or brakes screeching."
+        },
+        {
+          "key": "Srq11",
+          "label": "רעשים שגרתיים (כגון: מקרר, מחשב, מאוורר, מזגן) מפריעים לי",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "Everyday noises, such as a refrigerator, computer, fan, or air conditioner, bother me."
+        },
+        {
+          "key": "Srq12",
+          "label": "אני נהנה.ית לעבוד ולהתרכז עם רעש ברקע",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "I enjoy working and concentrating with background noise."
+        },
+        {
+          "key": "Srq13",
+          "label": "אני נהנה.ית לאכול אוכל חמוץ",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "I enjoy eating sour food."
+        },
+        {
+          "key": "Srq14",
+          "label": "מפריע לי לאכול אוכל מתוק",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "It bothers me to eat sweet food."
+        },
+        {
+          "key": "Srq15",
+          "label": "מפריע לי לאכול אוכל פריך",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "It bothers me to eat crunchy food."
+        },
+        {
+          "key": "Srq16",
+          "label": "אני נהנה.ית לאכול אוכל חם במיוחד",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "I enjoy eating very hot food."
+        },
+        {
+          "key": "Srq17",
+          "label": "אני נהנה.ית לאכול אוכל חריף",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "I enjoy eating spicy food."
+        },
+        {
+          "key": "Srq18",
+          "label": "מפריע לי לאכול אוכל מלוח",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "It bothers me to eat salty food."
+        },
+        {
+          "key": "Srq19",
+          "label": "מפריע לי לאכול אוכל עם מרקם לא אחיד (כגון: יוגורט עם פירות)",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "It bothers me to eat food with an uneven texture, such as yogurt with fruit."
+        },
+        {
+          "key": "Srq20",
+          "label": "מפריע לי כשמישהו נוגע בי במגע קל / עדין",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "It bothers me when someone touches me with a light or gentle touch."
+        },
+        {
+          "key": "Srq21",
+          "label": "מפריע לי מגע חזק כמו מסג'",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "Strong touch, such as a massage, bothers me."
+        },
+        {
+          "key": "Srq22",
+          "label": "מפריע לי ללבוש בגד רפוי",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "It bothers me to wear loose clothing."
+        },
+        {
+          "key": "Srq23",
+          "label": "אני רגיש.ה לדגדוג",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "I am sensitive to tickling."
+        },
+        {
+          "key": "Srq24",
+          "label": "מפריע לי ללכת יחף על חול ים",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "It bothers me to walk barefoot on beach sand."
+        },
+        {
+          "key": "Srq25",
+          "label": "אני נהנה.ית לחוש את עקצוץ המלח לאחר הרחצה בים",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "I enjoy the tingling of salt after swimming in the sea."
+        },
+        {
+          "key": "Srq26",
+          "label": "מפריע לי לשהות בסביבה חמה במיוחד",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "It bothers me to be in a very hot environment."
+        },
+        {
+          "key": "Srq27",
+          "label": "אני נהנה.ית להתרחץ במים קרים",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "I enjoy bathing in cold water."
+        },
+        {
+          "key": "Srq28",
+          "label": "מפריע לי להסתפר",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "It bothers me to get a haircut."
+        },
+        {
+          "key": "Srq29",
+          "label": "מפריע לי להרגיש את המים בים / בבריכה",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "It bothers me to feel the water in the sea or a swimming pool."
+        },
+        {
+          "key": "Srq29Option",
+          "label": "לאיזו אפשרות התייחסת בתשובה?",
+          "type": "choice",
+          "options": [
+            "ים",
+            "בריכה"
+          ],
+          "when": {
+            "field": "Srq29",
+            "values": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "label_en": "Which option were you referring to in your answer?",
+          "options_en": [
+            "Sea",
+            "Swimming pool"
+          ]
+        },
+        {
+          "key": "Srq30",
+          "label": "מפריע לי לרחוץ את הפנים",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "It bothers me to wash my face."
+        },
+        {
+          "key": "Srq31",
+          "label": "מפריע לי לצחצח שיניים",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "It bothers me to brush my teeth."
+        },
+        {
+          "key": "Srq32",
+          "label": "מפריע לי ללכת יחף על דשא",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "It bothers me to walk barefoot on grass."
+        },
+        {
+          "key": "Srq33",
+          "label": "מפריעה לי תחושת המגע בגוף של בגד חדש",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "The feel of new clothing against my body bothers me."
+        },
+        {
+          "key": "Srq34",
+          "label": "אני נהנה.ית לעמוד קרוב לאנשים אחרים (בתור, במסיבה, בתוך קהל צפוף)",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "I enjoy standing close to other people, such as in a line, at a party, or in a crowd."
+        },
+        {
+          "key": "Srq35",
+          "label": "אני נהנה.ית ללבוש בגד צמר ישירות על הגוף",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "I enjoy wearing wool clothing directly against my skin."
+        },
+        {
+          "key": "Srq36",
+          "label": "כאשר אני נשרט.ת או נחבל.ת אני חש.ה את השריטות והסימנים על-פני הגוף",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "When I get scratched or injured, I feel the scratches and marks on my body."
+        },
+        {
+          "key": "Srq37",
+          "label": "אני נהנה.ית מתחושת התוית שבגב הבגד",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "I enjoy the feel of the label at the back of my clothes."
+        },
+        {
+          "key": "Srq38",
+          "label": "אני נהנה.ית לשפשף את העור לאחר הורדת הבגדים",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "I enjoy rubbing my skin after taking off my clothes."
+        },
+        {
+          "key": "Srq39",
+          "label": "מפריע לי לגעת עם הידיים בחומרים שונים (חימר, בוץ, בצק)",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "It bothers me to touch different materials with my hands, such as clay, mud, or dough."
+        },
+        {
+          "key": "Srq40Applicable",
+          "label": "לנשים: מפריע לי להתאפר",
+          "type": "choice",
+          "options": [
+            "רלוונטי עבורי",
+            "לא רלוונטי עבורי"
+          ],
+          "label_en": "For women: It bothers me to put on makeup.",
+          "options_en": [
+            "Applicable to me",
+            "Not applicable to me"
+          ]
+        },
+        {
+          "key": "Srq40",
+          "label": "לנשים: מפריע לי להתאפר",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "when": {
+            "field": "Srq40Applicable",
+            "values": [
+              0
+            ]
+          },
+          "label_en": "For women: It bothers me to put on makeup."
+        },
+        {
+          "key": "Srq41Applicable",
+          "label": "לגברים: מפריע לי להתגלח",
+          "type": "choice",
+          "options": [
+            "רלוונטי עבורי",
+            "לא רלוונטי עבורי"
+          ],
+          "label_en": "For men: It bothers me to shave.",
+          "options_en": [
+            "Applicable to me",
+            "Not applicable to me"
+          ]
+        },
+        {
+          "key": "Srq41",
+          "label": "לגברים: מפריע לי להתגלח",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "when": {
+            "field": "Srq41Applicable",
+            "values": [
+              0
+            ]
+          },
+          "label_en": "For men: It bothers me to shave."
+        },
+        {
+          "key": "Srq42",
+          "label": "אני נהנה.ית ללכת על משטח לא יציב",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "I enjoy walking on an unstable surface."
+        },
+        {
+          "key": "Srq43",
+          "label": "אני נהנה.ית להיות במקומות גבוהים",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "I enjoy being in high places."
+        },
+        {
+          "key": "Srq44",
+          "label": "מפריע לי לרדת במדרגות נעות",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "It bothers me to go down an escalator."
+        },
+        {
+          "key": "Srq45",
+          "label": "מפריע לי לנסוע ברכב כשאינני נוהג.ת בו",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "It bothers me to ride in a car when I am not driving."
+        },
+        {
+          "key": "Srq46",
+          "label": "מפריע לי לשוט באונייה",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "It bothers me to travel on a ship."
+        },
+        {
+          "key": "Srq47",
+          "label": "אני נהנה.ית מפעילויות סיבוביות כגון קרוסלה",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "I enjoy spinning activities such as riding a carousel."
+        },
+        {
+          "key": "Srq48",
+          "label": "מפריע לי להמריא במטוס",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "It bothers me to take off in an airplane."
+        },
+        {
+          "key": "Srq49",
+          "label": "אני נהנה.ית לנחות במטוס",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "I enjoy landing in an airplane."
+        },
+        {
+          "key": "Srq50",
+          "label": "מפריע לי לבלות בפעילויות שאין בהן תנועה (כגון: שח, דמקה, קריאה)",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "It bothers me to spend time on activities without movement, such as chess, checkers, or reading."
+        },
+        {
+          "key": "Srq51",
+          "label": "אני נהנה.ית להריח ריחות חזקים (כגון: חומרי ניקוי, דלק, דבק)",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "I enjoy smelling strong odors, such as cleaning products, fuel, or glue."
+        },
+        {
+          "key": "Srq52",
+          "label": "מפריע לי להריח בושם",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "It bothers me to smell perfume."
+        },
+        {
+          "key": "Srq53",
+          "label": "אני צריכ.ה להריח דברים שאני נוגע.ת בהם",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "I need to smell things that I touch."
+        },
+        {
+          "key": "Srq54",
+          "label": "אני מודע.ת לריחות שאחרים לא שמים לב אליהם",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "I notice odors that other people do not notice."
+        },
+        {
+          "key": "Srq55",
+          "label": "כשאני עייפ.ה אני נהנה.ית מ- (רעש, אורות, מקומות צפופים באנשים)",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "When I am tired, I enjoy noise, lights, or crowded places."
+        },
+        {
+          "key": "Srq55Option",
+          "label": "לאיזו אפשרות התייחסת בתשובה?",
+          "type": "choice",
+          "options": [
+            "רעש",
+            "אורות",
+            "מקומות צפופים באנשים"
+          ],
+          "when": {
+            "field": "Srq55",
+            "values": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "label_en": "Which option were you referring to in your answer?",
+          "options_en": [
+            "Noise",
+            "Lights",
+            "Crowded places"
+          ]
+        },
+        {
+          "key": "Srq56",
+          "label": "כשאני עייפ.ה אני נהנה.ית מ- (ליטופים, תחושת הבגד על הגוף)",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "When I am tired, I enjoy being stroked or the feel of clothing against my body."
+        },
+        {
+          "key": "Srq56Option",
+          "label": "לאיזו אפשרות התייחסת בתשובה?",
+          "type": "choice",
+          "options": [
+            "ליטופים",
+            "תחושת הבגד על הגוף"
+          ],
+          "when": {
+            "field": "Srq56",
+            "values": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "label_en": "Which option were you referring to in your answer?",
+          "options_en": [
+            "Being stroked",
+            "The feel of clothing against my body"
+          ]
+        },
+        {
+          "key": "Srq57",
+          "label": "רעש, אורות, תחושת הבגד על הגוף, ומקום צפוף באנשים מהנים אותי יותר בקיץ משאר העונות",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "I enjoy noise, lights, the feel of clothing against my body, and crowded places more in summer than in other seasons."
+        },
+        {
+          "key": "Srq58Applicable",
+          "label": "לנשים: בתקופת המחזור החודשי אני נהנית מ- (רעש, אורות, מקומות צפופים באנשים, תחושת הבגד על הגוף)",
+          "type": "choice",
+          "options": [
+            "רלוונטי עבורי",
+            "לא רלוונטי עבורי"
+          ],
+          "label_en": "For women: During my period, I enjoy noise, lights, crowded places, or the feel of clothing against my body.",
+          "options_en": [
+            "Applicable to me",
+            "Not applicable to me"
+          ]
+        },
+        {
+          "key": "Srq58",
+          "label": "לנשים: בתקופת המחזור החודשי אני נהנית מ- (רעש, אורות, מקומות צפופים באנשים, תחושת הבגד על הגוף)",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "when": {
+            "field": "Srq58Applicable",
+            "values": [
+              0
+            ]
+          },
+          "label_en": "For women: During my period, I enjoy noise, lights, crowded places, or the feel of clothing against my body."
+        },
+        {
+          "key": "Srq58Option",
+          "label": "לאיזו אפשרות התייחסת בתשובה?",
+          "type": "choice",
+          "options": [
+            "רעש",
+            "אורות",
+            "מקומות צפופים באנשים",
+            "תחושת הבגד על הגוף"
+          ],
+          "when": {
+            "field": "Srq58",
+            "values": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "label_en": "Which option were you referring to in your answer?",
+          "options_en": [
+            "Noise",
+            "Lights",
+            "Crowded places",
+            "The feel of clothing against my body"
+          ]
+        }
+      ],
+      "title_en": "SRQ-IS — Sensory Responsiveness Questionnaire",
+      "instructions_en": [
+        "This questionnaire describes everyday situations that we may find enjoyable, bothersome, or neither. Rate the intensity of your response on a scale from 1 to 5, where 1 is the lowest level and 5 is the highest. If you have not experienced the situation, select 0.",
+        "Some situations list several options. In those cases, indicate which option you were referring to in your answer.",
+        "Response scale: 0 = I have not experienced it | 1 = Not at all | 2 | 3 | 4 | 5 = Very much.",
+        "Explanatory notes",
+        "• Tingling = a slight prickling sensation",
+        "• Friction noise = a rubbing sound",
+        "• Monotonous scenery = scenery that does not change",
+        "• Flickering light = light that flashes irregularly",
+        "• Shutters pulled down = closed shutters"
+      ]
+    },
+    {
+      "id": "maia",
+      "title": "MAIA-2 — מודעות אינטרוספטית",
+      "opening_only": false,
+      "instructions": [
+        "לפניך היגדים המתארים תחושות ומצבים שונים. אנא סמן באיזו מידה הם נכונים לגביך בדרך כלל, בחיי היום-יום.",
+        "סולם תשובה: 0=אף פעם, עד 5=תמיד"
+      ],
+      "fields": [
+        {
+          "key": "Maia01",
+          "label": "כאשר אני מתוח, אני מבחין היכן המתח ממוקם בגופי",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "When I am tense, I notice where the tension is located in my body."
+        },
+        {
+          "key": "Maia02",
+          "label": "אני שם לב למצבים של חוסר נוחות בגופי",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "I notice feelings of discomfort in my body."
+        },
+        {
+          "key": "Maia03",
+          "label": "כאשר אני חש אי נוחות בגוף, אני יודע להבחין היכן היא ממוקמת",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "When I feel bodily discomfort, I can tell where it is located."
+        },
+        {
+          "key": "Maia04",
+          "label": "אני מבחין בשינויים בנשימה שלי, למשל במצבים בהם היא נעשית מהירה או איטית",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "I notice changes in my breathing, such as when it becomes faster or slower."
+        },
+        {
+          "key": "Maia05",
+          "label": "אני לא מבחין (לא שם לב) במתח פיסי או אי נוחות גופנית עד שהם נעשים חמורים",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "I do not notice physical tension or bodily discomfort until it becomes severe."
+        },
+        {
+          "key": "Maia06",
+          "label": "אני מסיח את דעתי מתחושות של אי נוחות גופנית",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "I distract myself from sensations of bodily discomfort."
+        },
+        {
+          "key": "Maia07",
+          "label": "כאשר אני מרגיש כאב או אי נוחות, אני מנסה להתגבר עליו",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "When I feel pain or discomfort, I try to push through it."
+        },
+        {
+          "key": "Maia08",
+          "label": "אני מנסה להתעלם מכאב",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "I try to ignore pain."
+        },
+        {
+          "key": "Maia09",
+          "label": "אני דוחק הצידה תחושות של אי נוחות על ידי התמקדות במשהו אחר",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "I push sensations of discomfort aside by focusing on something else."
+        },
+        {
+          "key": "Maia10",
+          "label": "כאשר אני מרגיש תחושות גוף לא נעימות, אני מעסיק את עצמי במשהו אחר כדי לא להרגיש אותן",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "When I experience unpleasant bodily sensations, I keep myself busy with something else so I do not feel them."
+        },
+        {
+          "key": "Maia11",
+          "label": "כאשר אני מרגיש כאב פיסי, אני נעשה מצוברח",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "When I feel physical pain, I become sad."
+        },
+        {
+          "key": "Maia12",
+          "label": "כאשר אני מרגיש אי נוחות (גופנית), אני מתחיל לדאוג שמשהו לא בסדר",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "When I feel bodily discomfort, I start to worry that something is wrong."
+        },
+        {
+          "key": "Maia13",
+          "label": "אני יכול להבחין בתחושות גופניות לא נעימות מבלי שזה ידאיג אותי",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "I can notice unpleasant bodily sensations without worrying about them."
+        },
+        {
+          "key": "Maia14",
+          "label": "אני יכול להישאר רגוע ולא לדאוג כאשר יש לי תחושות של אי נוחות או כאב",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "I can stay calm and not worry when I feel discomfort or pain."
+        },
+        {
+          "key": "Maia15",
+          "label": "כאשר אני חש אי נוחות אני לא יכול להוציא את זה מהראש",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "When I feel discomfort, I cannot get it out of my mind."
+        },
+        {
+          "key": "Maia16",
+          "label": "אני יכול לשים לב לנשימה שלי מבלי להיות מוסח על ידי דברים שקורים מסביבי",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "I can pay attention to my breathing without being distracted by what is going on around me."
+        },
+        {
+          "key": "Maia17",
+          "label": "אני מסוגל להיות מודע לתחושות גופניות פנימיות גם כאשר יש הרבה התרחשויות מסביבי",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "I can be aware of sensations inside my body even when a lot is happening around me."
+        },
+        {
+          "key": "Maia18",
+          "label": "כאשר אני משוחח עם מישהו, אני יכול לשים לב לתנוחה הגופנית שלי",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "When I speak with someone, I can pay attention to my body posture."
+        },
+        {
+          "key": "Maia19",
+          "label": "אני מסוגל לחזור ולהיות מודע לגוף (להתמקד בגוף) גם לאחר שדעתי הוסחה",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "I can bring my attention back to my body after being distracted."
+        },
+        {
+          "key": "Maia20",
+          "label": "אני מסוגל לעבור ממצב שאני חושב על הגוף שלי למצב שבו אני מרגיש אותו",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "I can shift from thinking about my body to feeling it."
+        },
+        {
+          "key": "Maia21",
+          "label": "אני יכול להמשיך להיות מודע לכל הגוף שלי, גם כאשר חלק ממנו כואב או לא נוח",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "I can remain aware of my whole body even when part of it hurts or is uncomfortable."
+        },
+        {
+          "key": "Maia22",
+          "label": "אני מסוגל להתבונן בגוף שלי כשלם (כיחידה שלמה)",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "I can observe my body as a whole."
+        },
+        {
+          "key": "Maia23",
+          "label": "אני מבחין בשינויים שקורים בגוף שלי כאשר אני מתעצבן",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "I notice changes in my body when I get angry."
+        },
+        {
+          "key": "Maia24",
+          "label": "כאשר משהו לא בסדר בחיים שלי, אני יכול לחוש את זה בגוף שלי",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "When something is wrong in my life, I can feel it in my body."
+        },
+        {
+          "key": "Maia25",
+          "label": "אני מבחין שהגוף שלי מרגיש אחרת לאחר חוויות רגועות ונעימות",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "I notice that my body feels different after a peaceful experience."
+        },
+        {
+          "key": "Maia26",
+          "label": "אני מבחין כיצד הנשימה שלי הופכת משוחררת וקלה כאשר אני חש בנוח",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "I notice that my breathing is freer and easier when I feel comfortable."
+        },
+        {
+          "key": "Maia27",
+          "label": "אני מבחין בשינויים שקורים בגוף שלי כאשר אני מרגיש שמח/עליז",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "I notice changes in my body when I feel happy or joyful."
+        },
+        {
+          "key": "Maia28",
+          "label": "גם כאשר אני נסער, אני יכול למצוא פינה של שקט בתוכי",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "Even when I am upset, I can find a quiet place within myself."
+        },
+        {
+          "key": "Maia29",
+          "label": "כשאני מתמקד בגוף שלי אני מרגיש רגוע",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "When I focus on my body, I feel calm."
+        },
+        {
+          "key": "Maia30",
+          "label": "אני יכול להשתמש בנשימה כדי להפחית מתח",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "I can use my breathing to reduce tension."
+        },
+        {
+          "key": "Maia31",
+          "label": "כשהראש שלי \"תקוע במחשבות\", אני יכול להרגיע אותן בכך שאני מתמקד בגוף או בנשימה",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "When I am caught up in thoughts, I can calm them by focusing on my body or breathing."
+        },
+        {
+          "key": "Maia32",
+          "label": "אני מקשיב לגוף שלי כדי לקבל אינפורמציה לגבי מצבי הרגשי",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "I listen to my body to learn about my emotional state."
+        },
+        {
+          "key": "Maia33",
+          "label": "כאשר אני מודאג, אני מקדיש זמן להתבוננות בתחושות הגופניות שלי",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "When I am upset, I take time to pay attention to my bodily sensations."
+        },
+        {
+          "key": "Maia34",
+          "label": "אני מקשיב לגוף שלי על מנת לדעת איך נכון לי להתנהג",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "I listen to my body for guidance on how to act."
+        },
+        {
+          "key": "Maia35",
+          "label": "אני מרגיש \"בבית\" בתוך הגוף שלי",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "I feel at home inside my body."
+        },
+        {
+          "key": "Maia36",
+          "label": "אני מרגיש שהגוף שלי הוא מקום בטוח",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "I feel that my body is a safe place."
+        },
+        {
+          "key": "Maia37",
+          "label": "אני סומך על התחושות הגופניות שלי",
+          "type": "scale",
+          "min": 0,
+          "max": 5,
+          "label_en": "I trust my bodily sensations."
+        }
+      ],
+      "title_en": "MAIA-2 — Multidimensional Assessment of Interoceptive Awareness",
+      "instructions_en": [
+        "The statements below describe various feelings and situations. Indicate how true they generally are for you in everyday life.",
+        "Response scale: 0 = Never, up to 5 = Always."
+      ]
+    }
+  ]
+}

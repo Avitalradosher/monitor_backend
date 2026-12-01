@@ -76,6 +76,7 @@ def _progress_payload(
     has_post: bool,
     completed_sessions: list[int],
     condition: str | None = None,
+    has_before_questionnaire: bool = False,
 ) -> dict[str, Any]:
     trail_step = _compute_trail_step(has_pre, has_post, completed_sessions)
     return {
@@ -87,6 +88,8 @@ def _progress_payload(
         "completed_session_numbers": sorted(completed_sessions),
         "has_pre_assessment": has_pre,
         "has_post_assessment": has_post,
+        "has_before_questionnaire": has_before_questionnaire,
+        "needs_after_questionnaire": has_post and status != "completed",
         "training_mode": _training_mode_from_condition(condition),
         # Condition intentionally omitted
     }
@@ -135,6 +138,13 @@ def _load_progress(cursor, participant_id: int) -> dict[str, Any] | None:
     )
     completed = [int(r[0]) for r in cursor.fetchall()]
 
+    cursor.execute(
+        """SELECT 1 FROM dbo.ResearchQuestionnaires
+           WHERE TrialId = ? AND Phase = N'before' AND SubmittedAt IS NOT NULL""",
+        trial_id,
+    )
+    has_before_questionnaire = cursor.fetchone() is not None
+
     return _progress_payload(
         participant_code=str(participant["ParticipantCode"]),
         trial_id=trial_id,
@@ -143,6 +153,7 @@ def _load_progress(cursor, participant_id: int) -> dict[str, Any] | None:
         has_pre="pre" in phases,
         has_post="post" in phases,
         completed_sessions=completed,
+        has_before_questionnaire=has_before_questionnaire,
         condition=str(participant.get("Condition") or ""),
     )
 
@@ -442,6 +453,7 @@ def save_assessment(
     heartbeat_score: float | None,
     questionnaire_score: float | None,
     measurements: list | None = None,
+    require_baseline: bool = False,
     relax_mean_hr_bpm: float | None = None,
     relax_hrv_rmssd: float | None = None,
     relax_ibi_cv: float | None = None,
@@ -459,6 +471,20 @@ def save_assessment(
     with get_connection() as conn:
         cursor = conn.cursor()
         participant_id = _assert_trial_owned(cursor, client_install_id, trial_id)
+
+        if phase == "pre" and require_baseline:
+            cursor.execute(
+                """SELECT 1 FROM dbo.Participants
+                   WHERE Id = ? AND (IsResearchAdmin = 1
+                       OR EXISTS (SELECT 1 FROM dbo.Assessments
+                                  WHERE TrialId = ? AND Phase = N'pre')
+                       OR EXISTS (SELECT 1 FROM dbo.ResearchQuestionnaires
+                                  WHERE TrialId = ? AND Phase = N'before'
+                                    AND SubmittedAt IS NOT NULL))""",
+                participant_id, trial_id, trial_id,
+            )
+            if cursor.fetchone() is None:
+                raise ValueError("complete the baseline questionnaire first")
 
         cursor.execute(
             """
@@ -518,10 +544,9 @@ def save_assessment(
             cursor.execute(
                 """
                 UPDATE Trials
-                SET Status = N'completed', CompletedAt = ?
-                WHERE Id = ?
+                SET Status = N'post_assessment'
+                WHERE Id = ? AND Status <> N'completed'
                 """,
-                _utcnow(),
                 trial_id,
             )
 

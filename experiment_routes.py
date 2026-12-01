@@ -22,6 +22,8 @@ from experiment_service import (
     update_participant_profile,
 )
 
+from research_questionnaires import open_questionnaire, save_questionnaire
+
 logger = logging.getLogger(__name__)
 
 experiment_bp = Blueprint("experiment", __name__)
@@ -146,6 +148,7 @@ def assessments(data, client_id):
         heartbeat_score=float(heartbeat) if heartbeat is not None else None,
         questionnaire_score=float(questionnaire) if questionnaire is not None else None,
         measurements=data.get("measurements"),
+        require_baseline=data.get("require_baseline") is True,
         relax_mean_hr_bpm=(
             float(data["relax_mean_hr_bpm"])
             if data.get("relax_mean_hr_bpm") is not None
@@ -243,4 +246,39 @@ def session_schedule(data, client_id):
         client_install_id=client_id,
         trial_id=trial_id,
         slots=slots,
+    )
+
+
+@experiment_bp.after_request
+def _research_questionnaire_cache_policy(response):
+    if request.endpoint in {
+        "experiment.get_research_questionnaire", "experiment.put_research_questionnaire"
+    }:
+        response.headers["Cache-Control"] = "no-store"
+    return response
+
+
+@experiment_bp.route("/research-questionnaires", methods=["GET"])
+def get_research_questionnaire():
+    try:
+        return jsonify(open_questionnaire(
+            _client_install_id_from_request({}),
+            int(request.args.get("trial_id", "")),
+            request.args.get("phase"),
+        ))
+    except ValueError as exc:
+        return jsonify({"error": str(exc)}), 400
+    except LookupError as exc:
+        return jsonify({"error": str(exc)}), 404
+    except Exception:
+        logger.exception("research questionnaire load failed")
+        return jsonify({"error": "research_questionnaire_load_failed"}), 500
+
+
+@experiment_bp.route("/research-questionnaires", methods=["PUT"])
+@_write_endpoint("research_questionnaire_save_failed", missing_fields="missing_questionnaire_fields")
+def put_research_questionnaire(data, client_id):
+    return save_questionnaire(
+        client_id, int(data["trial_id"]), data["phase"], data["version"],
+        data["section_index"], data["answers"], data["submit"],
     )

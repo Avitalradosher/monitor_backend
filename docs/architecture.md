@@ -18,6 +18,8 @@ flowchart TD
 
     Data --> Admin["/research-admin/activate · אימות סיסמה בשרת"]
     Admin --> Study
+    Data --> Forms["/research-questionnaires · טיוטות והגשה"]
+    Forms --> DB
     Data --> Study["experiment_service.py · משתתפים, הערכות, אימונים והתקדמות"]
     Study --> DB["db.py · חיבורים וטרנזקציות"]
     DB --> SQL["Azure SQL"]

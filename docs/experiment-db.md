@@ -84,3 +84,10 @@ Apply [migration 007](../sql/007_stage_measurements.sql) before deploying the ba
 The existing stage upsert writes `MeasurementsJson` together with the scores and progress in one transaction. A new completed attempt replaces its stage snapshot. Audio-control clients send an empty array. Legacy clients omit the property and write a score-only snapshot. Incomplete stages do not call the save endpoints.
 
 Updated clients request `include_vitals=false` on `/process_video`. That response retains the signal, peaks, timing and quality label. BPM is calculated in the app as needed for scoring, and neither BPM nor HRV is part of the measurement JSON. Legacy uploads still receive derived vitals. Model input features remain unchanged.
+
+
+## Research questionnaire battery
+
+Apply [migration 008](../sql/008_research_questionnaires.sql) before deploying questionnaire support. `GET /data/research-questionnaires` loads the current phase and draft. `PUT /data/research-questionnaires` saves the current answer snapshot, next section index, and a submit flag. Use the same installation identifier as the experiment APIs. Submitted answers are read-only, and retries return the existing submission. Only a submitted closing battery completes the trial after POST.
+
+`ResearchQuestionnaires` has one row per `(TrialId, Phase)` with typed item columns. The trial links to `Participants.Id`. Join to `Participants.Phone` to locate a participant for an authorized export, and include only submitted rows with `Participants.IsResearchAdmin = 0` in the study analysis. Previous `Appreciations` rows remain separate. The versioned catalog defines the localized text, phase membership, stable item identifiers, answer values and conditional fields.
