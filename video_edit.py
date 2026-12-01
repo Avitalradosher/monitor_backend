@@ -1,6 +1,8 @@
 import cv2
 import numpy as np
 
+from capture_diagnostics import finite, frame_timing
+
 
 def _read_metadata(cap):
     fps = float(cap.get(cv2.CAP_PROP_FPS))
@@ -15,6 +17,7 @@ def _read_metadata(cap):
         duration = frame_count / fps
     return {
         "fps": fps,
+        "frame_count": frame_count,
         "duration": duration,
         "width": width,
         "height": height,
@@ -32,7 +35,7 @@ def _resolve_effective_fps(reported_fps, frame_count, duration_sec):
     return 30.0
 
 
-def process_video_frames(input_path, target_duration=None):
+def process_video_frames(input_path, target_duration=None, *, diagnostics=None):
     """Reads a video at native frame rate; returns fps, intensities, duration, width, height."""
     cap = cv2.VideoCapture(input_path)
     try:
@@ -52,10 +55,13 @@ def process_video_frames(input_path, target_duration=None):
         mask = (x - center_x) ** 2 + (y - center_y) ** 2 <= radius ** 2
 
         intensities = []
+        timestamps_ms = [] if diagnostics is not None else None
         while cap.isOpened():
             ret, frame = cap.read()
             if not ret:
                 break
+            if timestamps_ms is not None:
+                timestamps_ms.append(cap.get(cv2.CAP_PROP_POS_MSEC))
             red_channel = frame[:, :, 2]  # OpenCV frames are BGR.
             intensities.append(-np.mean(red_channel[mask]))
     finally:
@@ -66,4 +72,19 @@ def process_video_frames(input_path, target_duration=None):
 
     effective_fps = _resolve_effective_fps(reported_fps, len(intensities), target_duration)
     effective_fps = round(float(effective_fps), 2)
+    if diagnostics is not None:
+        timing = frame_timing(timestamps_ms)
+        diagnostics.update(
+            reported_fps=finite(reported_fps),
+            effective_fps=finite(effective_fps),
+            metadata_frames=finite(meta["frame_count"]),
+            decoded_frames=len(intensities),
+            width=frame_width,
+            height=frame_height,
+            metadata_duration_sec=finite(meta["duration"]),
+            validation_duration_sec=finite(target_duration),
+            red_mean=finite(-np.mean(intensities)),
+            red_std=finite(np.std(intensities)),
+            **timing,
+        )
     return effective_fps, intensities, target_duration, frame_width, frame_height

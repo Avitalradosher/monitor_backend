@@ -42,3 +42,26 @@ SQL migration order and API fields: [experiment database](docs/experiment-db.md)
 ## Cue alignment rollout
 
 Deploy the backend before distributing the updated app. The app refuses to score a response that does not acknowledge its cue interval. Capture starts, warms up for 3 seconds, plays the start cue, waits the requested count duration, plays the end cue, and records 1 additional second. Cue offsets measure audio command requests on a monotonic clock after camera-start acknowledgement; native camera-start and audible-output latency still require physical-device validation. This is not sample-accurate hardware synchronization.
+
+## Cross-device capture comparison
+
+Set `CAPTURE_DIAGNOSTICS=true` in the backend environment to log one
+`capture_diagnostics` JSON record per upload. Installed clients work without
+any changes. The server assigns a request ID and logs the recording start
+timestamp when the client already sends it. The existing requests do not
+identify a device model or platform. Test the phones in separate time blocks
+and note which phone corresponds to each block.
+
+Run the same recording mode and planned count duration on each device. Include
+attempts accepted and rejected on each device, and compare by time block and
+duration. The backend log distinguishes `timing_rejected`,
+`quality_rejected`, `quality_accepted`, and processing errors. It includes the
+requested cue bounds, signed margins against the current validator, dimensions,
+reported and effective FPS, frame counts, timestamp-based duration estimate,
+inter-frame timing, and quality-window results where available. A negative
+margin identifies a timing violation. Timestamp estimates are only present when
+the OpenCV decoder provides usable frame timestamps. They do not measure
+physical cue onset or the native time at which capture started.
+
+The comparison uses the existing acceptance settings and logs aggregate
+diagnostics without recording signals, phone numbers, or participant IDs.

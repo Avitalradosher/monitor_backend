@@ -1,5 +1,6 @@
 """Process a saved pulse recording and build the measurement payload."""
 
+from capture_diagnostics import finite
 from video_edit import process_video_frames
 from filter_and_peaks import (
     denoise_ppg,
@@ -21,13 +22,23 @@ class InvalidCountingWindow(ValueError):
 
 def process_recording(
     video_path, recording_started_at, counting_start_sec, counting_end_sec, *,
-    include_vitals=True,
+    include_vitals=True, diagnostics=None,
 ):
-    fps, intensities, processed_duration, width, height = process_video_frames(video_path)
+    options = {"diagnostics": diagnostics} if diagnostics is not None else {}
+    fps, intensities, processed_duration, width, height = process_video_frames(video_path, **options)
     if not intensities:
         raise Exception('No frames were processed.')
 
     duration = float(processed_duration)
+    if diagnostics is not None:
+        start, end = finite(counting_start_sec), finite(counting_end_sec)
+        diagnostics.update(
+            requested_start_sec=start,
+            requested_end_sec=end,
+            signal_start_sec=SIGNAL_START_OFFSET_SEC,
+            start_margin_sec=finite(start - SIGNAL_START_OFFSET_SEC) if start is not None else None,
+            end_margin_sec=finite(duration - end) if end is not None else None,
+        )
     try:
         peak_window = build_peak_window_metadata(
             duration, recording_started_at,
@@ -79,6 +90,16 @@ def process_recording(
         fs=fps,
         duration_sec=ml_duration,
     )
+
+    if diagnostics is not None:
+        diagnostics.update(
+            quality_label=ml_quality["quality_label"],
+            peaks_count=len(real_peaks),
+            quality_prob_good=ml_quality["quality_prob_good"],
+            quality_bad_windows=ml_quality["quality_bad_windows"],
+            quality_allowed_bad_windows=ml_quality["quality_allowed_bad_windows"],
+            quality_windows=ml_quality["quality_windows"],
+        )
 
     return {
         'signal': signal,

@@ -1,6 +1,8 @@
 """Video API contract tests, without a camera, SQL connection or ML runtime."""
 import importlib.util
 import io
+import json
+import os
 from pathlib import Path
 import sys
 import types
@@ -15,7 +17,9 @@ class VideoRouteTests(unittest.TestCase):
         self.saved_paths = []
         self.video = types.ModuleType('video_edit')
 
-        def frames(path):
+        def frames(path, *, diagnostics=None):
+            if diagnostics is not None:
+                diagnostics["reported_fps"] = 30.0
             self.saved_paths.append(path)
             self.assertTrue(Path(path).exists())
             return 30.0, [1.0] * 390, 13.0, 640, 480
@@ -97,6 +101,34 @@ class VideoRouteTests(unittest.TestCase):
         self.assertEqual(self.upload(counting_start_sec='1').status_code, 400)
         self.ml.classify_signal_windows.assert_not_called()
         self.assertTrue(all(not Path(p).exists() for p in self.saved_paths))
+
+    def test_diagnostics_separates_quality_and_timing_rejections(self):
+        fields = {
+            'counting_start_sec': '3.5',
+            'counting_end_sec': '13.04',
+        }
+        with (
+            patch.dict(os.environ, {'CAPTURE_DIAGNOSTICS': 'true'}),
+            self.assertLogs('video_route_under_test', level='INFO') as captured,
+        ):
+            self.assertEqual(self.upload(**fields).status_code, 200)
+            self.timing.build_peak_window_metadata.side_effect = ValueError('Invalid cue interval')
+            self.assertEqual(self.upload(**fields).status_code, 400)
+        first, second = [json.loads(r.getMessage().split(' ', 1)[1])
+                         for r in captured.records]
+        self.assertNotEqual(first['id'], second['id'])
+        self.assertEqual(first['outcome'], 'quality_rejected')
+        self.assertEqual(first['quality_windows'], [{'label': 'bad'}])
+        self.assertEqual(second['outcome'], 'timing_rejected')
+        self.assertEqual(second['end_margin_sec'], -0.04)
+        self.assertEqual(second['reported_fps'], 30)
+        self.assertNotIn('quality_label', second)
+        self.assertNotIn('signal', first)
+
+    def test_diagnostics_disabled_does_not_collect_frame_timestamps(self):
+        with patch.dict(os.environ, {'CAPTURE_DIAGNOSTICS': 'false'}):
+            self.assertEqual(self.upload().status_code, 200)
+        self.assertNotIn('diagnostics', self.video.process_video_frames.call_args.kwargs)
 
     def test_new_client_can_skip_derived_vitals(self):
         self.assertEqual(self.upload(include_vitals='false').status_code, 200)
