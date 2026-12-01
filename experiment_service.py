@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 from typing import Any
 
 from db import get_connection, row_to_dict
+from stage_measurements import serialize_measurements
 
 logger = logging.getLogger(__name__)
 
@@ -381,12 +382,11 @@ def replace_session_schedule(
             raise ValueError(f"duplicate trail_step {trail_step}")
         seen_steps.add(trail_step)
 
-        duration = int(raw.get("duration_minutes") or (7 if trail_step in (1, 10) else 2))
-        if duration not in (2, 7):
-            raise ValueError("duration_minutes must be 2 or 7")
-        if trail_step in (1, 10) and duration != 7:
-            raise ValueError("trail steps 1 and 10 must be 7 minutes")
-        if trail_step not in (1, 10) and duration != 2:
+        is_assessment = trail_step in (1, 10)
+        duration = int(raw.get("duration_minutes") or (5 if is_assessment else 2))
+        if is_assessment and duration not in (5, 7):
+            raise ValueError("trail steps 1 and 10 must be 5 minutes (7 for legacy clients)")
+        if not is_assessment and duration != 2:
             raise ValueError("trail steps 2-9 must be 2 minutes")
 
         local_wall = str(raw.get("local_wall_time") or "").strip()
@@ -441,6 +441,7 @@ def save_assessment(
     phase: str,
     heartbeat_score: float | None,
     questionnaire_score: float | None,
+    measurements: list | None = None,
     relax_mean_hr_bpm: float | None = None,
     relax_hrv_rmssd: float | None = None,
     relax_ibi_cv: float | None = None,
@@ -451,36 +452,42 @@ def save_assessment(
     if phase not in {"pre", "post"}:
         raise ValueError("phase must be 'pre' or 'post'")
 
+    measurements_json = serialize_measurements(
+        measurements, kinds=("count", "match"), max_index=9,
+    )
+
     with get_connection() as conn:
         cursor = conn.cursor()
         participant_id = _assert_trial_owned(cursor, client_install_id, trial_id)
 
         cursor.execute(
             """
-            MERGE Assessments AS target
+            MERGE Assessments WITH (HOLDLOCK) AS target
             USING (SELECT ? AS TrialId, ? AS Phase) AS source
             ON target.TrialId = source.TrialId AND target.Phase = source.Phase
             WHEN MATCHED THEN
                 UPDATE SET
                     HeartbeatScore = ?,
                     QuestionnaireScore = ?,
-                    RelaxMeanHrBpm = ?,
-                    RelaxHrvRmssd = ?,
-                    RelaxIbiCv = ?,
-                    RelaxDurationSeconds = ?,
-                    RelaxPeaksCount = ?
+                    MeasurementsJson = ?,
+                    RelaxMeanHrBpm = COALESCE(?, target.RelaxMeanHrBpm),
+                    RelaxHrvRmssd = COALESCE(?, target.RelaxHrvRmssd),
+                    RelaxIbiCv = COALESCE(?, target.RelaxIbiCv),
+                    RelaxDurationSeconds = COALESCE(?, target.RelaxDurationSeconds),
+                    RelaxPeaksCount = COALESCE(?, target.RelaxPeaksCount)
             WHEN NOT MATCHED THEN
                 INSERT (
-                    TrialId, Phase, HeartbeatScore, QuestionnaireScore,
+                    TrialId, Phase, HeartbeatScore, QuestionnaireScore, MeasurementsJson,
                     RelaxMeanHrBpm, RelaxHrvRmssd, RelaxIbiCv,
                     RelaxDurationSeconds, RelaxPeaksCount
                 )
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?);
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
             """,
             trial_id,
             phase,
             heartbeat_score,
             questionnaire_score,
+            measurements_json,
             relax_mean_hr_bpm,
             relax_hrv_rmssd,
             relax_ibi_cv,
@@ -490,6 +497,7 @@ def save_assessment(
             phase,
             heartbeat_score,
             questionnaire_score,
+            measurements_json,
             relax_mean_hr_bpm,
             relax_hrv_rmssd,
             relax_ibi_cv,
@@ -529,6 +537,7 @@ def save_session(
     trial_id: int,
     session_number: int,
     score: float | None,
+    measurements: list | None = None,
     accuracy: float | None = None,
     avg_heart_rate: float | None = None,
     duration_seconds: float | None = None,
@@ -538,6 +547,9 @@ def save_session(
     if session_number < 1 or session_number > 8:
         raise ValueError("session_number must be 1..8")
 
+    measurements_json = serialize_measurements(
+        measurements, kinds=("training",), max_index=2,
+    )
     completed_at = completed_at or _utcnow()
 
     with get_connection() as conn:
@@ -546,19 +558,20 @@ def save_session(
 
         cursor.execute(
             """
-            MERGE Sessions AS target
+            MERGE Sessions WITH (HOLDLOCK) AS target
             USING (SELECT ? AS TrialId, ? AS SessionNumber) AS source
             ON target.TrialId = source.TrialId AND target.SessionNumber = source.SessionNumber
             WHEN MATCHED THEN
                 UPDATE SET
-                    Score = ?, Accuracy = ?, AvgHeartRate = ?, DurationSeconds = ?,
+                    Score = ?, Accuracy = ?, AvgHeartRate = COALESCE(?, target.AvgHeartRate),
+                    DurationSeconds = ?, MeasurementsJson = ?,
                     StartedAt = COALESCE(?, StartedAt), CompletedAt = ?
             WHEN NOT MATCHED THEN
                 INSERT (
                     TrialId, SessionNumber, Score, Accuracy, AvgHeartRate,
-                    DurationSeconds, StartedAt, CompletedAt
+                    DurationSeconds, MeasurementsJson, StartedAt, CompletedAt
                 )
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?);
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?);
             """,
             trial_id,
             session_number,
@@ -566,6 +579,7 @@ def save_session(
             accuracy,
             avg_heart_rate,
             duration_seconds,
+            measurements_json,
             started_at,
             completed_at,
             trial_id,
@@ -574,6 +588,7 @@ def save_session(
             accuracy,
             avg_heart_rate,
             duration_seconds,
+            measurements_json,
             started_at,
             completed_at,
         )

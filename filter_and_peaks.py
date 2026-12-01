@@ -251,9 +251,10 @@ def compute_quality_metrics(
     video_width,
     video_height,
     stable_duration_sec=None,
+    *,
+    include_vitals=True,
 ):
     """Quality summary for a peak list (may reflect a failed read)."""
-    peaks = sorted(float(p) for p in peaks_sec)
     stable_duration_sec = (
         float(stable_duration_sec)
         if stable_duration_sec is not None
@@ -267,11 +268,14 @@ def compute_quality_metrics(
         'duration_sec': round(stable_duration_sec, 3),
         'signal_start_sec': round(SIGNAL_START_OFFSET_SEC, 3),
         'signal_end_sec': round(SIGNAL_START_OFFSET_SEC + stable_duration_sec, 3),
-        'peaks_count': len(peaks),
-        'mean_hr_bpm': None,
-        'ibi_cv': None,
-        'rmssd': None,
+        'peaks_count': len(peaks_sec),
     }
+    if not include_vitals:
+        return metrics
+
+    # Compatibility for installed clients that consume the derived fields.
+    metrics.update(mean_hr_bpm=None, ibi_cv=None, rmssd=None)
+    peaks = sorted(float(p) for p in peaks_sec)
     if len(peaks) >= 2:
         ibis = np.diff(peaks)
         mean_ibi = float(np.mean(ibis))

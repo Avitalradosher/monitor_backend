@@ -19,7 +19,10 @@ class InvalidCountingWindow(ValueError):
     """The supplied counting offsets do not fit the recording."""
 
 
-def process_recording(video_path, recording_started_at, counting_start_sec, counting_end_sec):
+def process_recording(
+    video_path, recording_started_at, counting_start_sec, counting_end_sec, *,
+    include_vitals=True,
+):
     fps, intensities, processed_duration, width, height = process_video_frames(video_path)
     if not intensities:
         raise Exception('No frames were processed.')
@@ -50,6 +53,7 @@ def process_recording(video_path, recording_started_at, counting_start_sec, coun
         width,
         height,
         stable_duration_sec=stable_duration,
+        include_vitals=include_vitals,
     )
 
     window_lo_local = window_lo - SIGNAL_START_OFFSET_SEC

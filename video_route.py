@@ -34,6 +34,7 @@ def setup_video_route(app):
                 recording_started_at,
                 request.form.get('counting_start_sec'),
                 request.form.get('counting_end_sec'),
+                include_vitals=request.form.get('include_vitals') != 'false',
             )
             return jsonify(measurement), 200
         except InvalidCountingWindow as exc:

@@ -57,7 +57,9 @@ Prep migrations: [`sql/003_prep_profile_appreciations_schedules.sql`](../sql/003
 Assessment relax vitals: [`sql/004_assessment_relax_vitals.sql`](../sql/004_assessment_relax_vitals.sql)
 (adds `RelaxMeanHrBpm`, `RelaxHrvRmssd`, `RelaxIbiCv`, `RelaxDurationSeconds`, `RelaxPeaksCount`).
 
-Session schedule times are stored as UTC plus Israel wall-clock (`Asia/Jerusalem`).
+Session schedule times are stored as UTC plus Israel wall-clock (`Asia/Jerusalem`). Apply [migration 006](../sql/006_assessment_schedule_minutes.sql) before deploying support for five-minute PRE/POST schedules. Existing seven-minute schedules and older clients remain supported.
+
+Current assessments submit aggregate scores and accepted recordings. The optional relax vitals remain available to older clients and previously stored values are preserved when omitted.
 
 Progress JSON never includes `condition`. It includes neutral `training_mode`:
 
@@ -73,3 +75,12 @@ Trail steps: `1` = PRE, `2–9` = sessions 1–8, `10` = POST.
 Apply [migration 005](../sql/005_research_admin.sql) and configure `RESEARCH_ADMIN_PASSWORD` in Azure App Service before deploying this backend. Release the updated app after the backend. Activation returns `is_research_admin: true` after marking the participant in SQL. The flag applies to existing and future records linked to that participant and remains set after the app exits administrator mode.
 
 Filter research exports with `Participants.IsResearchAdmin = 0`. Any QA records created before this feature require separate review. The administrator's training override lives in the app. A legacy `training_mode` value in a profile request is ignored.
+
+
+## Recordings for completed stages
+
+Apply [migration 007](../sql/007_stage_measurements.sql) before deploying the backend that accepts stage recordings. Both `POST /data/assessments` and `POST /data/sessions` accept an optional ordered `measurements` array. Each accepted recording contains its round index, kind, duration in seconds, FPS, signal start offset, normalized signal and real peaks. Peak times are seconds relative to the start of the trimmed signal. Optional peak-window bounds are seconds relative to the original video.
+
+The existing stage upsert writes `MeasurementsJson` together with the scores and progress in one transaction. A new completed attempt replaces its stage snapshot. Audio-control clients send an empty array. Legacy clients omit the property and write a score-only snapshot. Incomplete stages do not call the save endpoints.
+
+Updated clients request `include_vitals=false` on `/process_video`. That response retains the signal, peaks, timing and quality label. BPM is calculated in the app as needed for scoring, and neither BPM nor HRV is part of the measurement JSON. Legacy uploads still receive derived vitals. Model input features remain unchanged.

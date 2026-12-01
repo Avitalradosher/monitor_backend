@@ -145,6 +145,7 @@ def assessments(data, client_id):
         phase=phase,
         heartbeat_score=float(heartbeat) if heartbeat is not None else None,
         questionnaire_score=float(questionnaire) if questionnaire is not None else None,
+        measurements=data.get("measurements"),
         relax_mean_hr_bpm=(
             float(data["relax_mean_hr_bpm"])
             if data.get("relax_mean_hr_bpm") is not None
@@ -184,6 +185,7 @@ def sessions(data, client_id):
         trial_id=trial_id,
         session_number=session_number,
         score=float(score) if score is not None else None,
+        measurements=data.get("measurements"),
         accuracy=float(data["accuracy"]) if data.get("accuracy") is not None else None,
         avg_heart_rate=(
             float(data["avg_heart_rate"])

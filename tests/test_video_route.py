@@ -98,6 +98,13 @@ class VideoRouteTests(unittest.TestCase):
         self.ml.classify_signal_windows.assert_not_called()
         self.assertTrue(all(not Path(p).exists() for p in self.saved_paths))
 
+    def test_new_client_can_skip_derived_vitals(self):
+        self.assertEqual(self.upload(include_vitals='false').status_code, 200)
+        self.assertIs(
+            self.signal.compute_quality_metrics.call_args.kwargs['include_vitals'],
+            False,
+        )
+
     def test_good_label_is_returned(self):
         self.ml.classify_signal_windows.return_value.update(
             quality_label='good', quality_prob_good=0.9, quality_prob_bad=0.1)
