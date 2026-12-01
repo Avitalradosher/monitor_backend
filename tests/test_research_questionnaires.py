@@ -78,3 +78,31 @@ class ResearchQuestionnaireTests(unittest.TestCase):
             before = questionnaire.open_questionnaire("install", 9, "before")
             self.assertFalse(before["available"])
             self.assertFalse(before["submitted"])
+
+    def test_manager_preview_returns_catalog_without_loading_saved_answers(self):
+        trial = {"Status": "pre_assessment", "ParticipantCode": "P001", "IsResearchAdmin": True}
+        with (
+            patch.object(questionnaire, "get_connection"),
+            patch.object(questionnaire, "_owned_trial", return_value=trial),
+            patch.object(questionnaire, "_read_row") as read,
+        ):
+            result = questionnaire.open_questionnaire("install", 9, "after", preview=True)
+            self.assertTrue(result["available"])
+            self.assertEqual(result["answers"], {})
+            self.assertEqual(len(result["sections"]), 6)
+            read.assert_not_called()
+            trial["IsResearchAdmin"] = False
+            with self.assertRaises(LookupError):
+                questionnaire.open_questionnaire("install", 9, "after", preview=True)
+
+    def test_demographic_follow_up_stays_conditional(self):
+        fields = {field["key"]: field for field in questionnaire._fields(
+            questionnaire.sections_for("before")
+        )}
+        for key in ("Dem17", "Dem19"):
+            self.assertEqual(fields[key]["options"][0], "כן")
+            self.assertEqual(fields[key + "Detail"]["when"], {"field": key, "values": [0]})
+            _, hidden = questionnaire.validate_answers(
+                "before", {key: 1, key + "Detail": 3}, 0, submit=False,
+            )
+            self.assertNotIn(key + "Detail", hidden)

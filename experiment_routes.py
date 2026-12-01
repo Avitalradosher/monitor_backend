@@ -265,6 +265,7 @@ def get_research_questionnaire():
             _client_install_id_from_request({}),
             int(request.args.get("trial_id", "")),
             request.args.get("phase"),
+            preview=request.args.get("preview") == "true",
         ))
     except ValueError as exc:
         return jsonify({"error": str(exc)}), 400

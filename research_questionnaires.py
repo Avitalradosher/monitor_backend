@@ -145,12 +145,16 @@ def _payload(trial, sections, fields, row, *, available=True):
     }
 
 
-def open_questionnaire(client_id, trial_id, phase):
+def open_questionnaire(client_id, trial_id, phase, *, preview=False):
     sections = sections_for(phase)
     fields = _fields(sections)
     with get_connection() as conn:
         cursor = conn.cursor()
         trial = _owned_trial(cursor, client_id, trial_id)
+        if preview:
+            if not trial["IsResearchAdmin"]:
+                raise LookupError("research questionnaire preview unavailable")
+            return _payload(trial, sections, fields, {})
         row = _read_row(cursor, trial_id, phase, fields)
         available = bool(row.get("SubmittedAt"))
         if not available:

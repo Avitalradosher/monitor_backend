@@ -14,20 +14,6 @@
           "label_en": "Personal information"
         },
         {
-          "key": "Dem01",
-          "label": "מספר משתתף (יוקצה על ידי הצוות)",
-          "type": "metadata",
-          "source": "participant_code",
-          "label_en": "Participant number (assigned by the research team)"
-        },
-        {
-          "key": "Dem02",
-          "label": "תאריך מילוי השאלון",
-          "type": "metadata",
-          "source": "recorded_at",
-          "label_en": "Date the questionnaire was completed"
-        },
-        {
           "key": "Dem03",
           "label": "גיל",
           "type": "integer",
@@ -266,7 +252,7 @@
           "label": "האם את/ה מעשן/ת?",
           "type": "choice",
           "options": [
-            "כן, כמה ליום",
+            "כן",
             "לא",
             "הפסקתי בעבר"
           ],
@@ -300,7 +286,7 @@
           "label": "האם את/ה מתאמן/ת באופן קבוע?",
           "type": "choice",
           "options": [
-            "כן, כמה פעמים בשבוע",
+            "כן",
             "לא"
           ],
           "label_en": "Do you exercise regularly?",
