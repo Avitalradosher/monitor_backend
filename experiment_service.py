@@ -145,6 +145,15 @@ def _load_progress(cursor, participant_id: int) -> dict[str, Any] | None:
     )
 
 
+def _find_participant_id(cursor, client_install_id: str) -> int | None:
+    cursor.execute(
+        "SELECT Id FROM Participants WHERE ClientInstallId = ?",
+        client_install_id,
+    )
+    row = cursor.fetchone()
+    return int(row[0]) if row else None
+
+
 def bootstrap_participant(client_install_id: str) -> dict[str, Any]:
     client_install_id = (client_install_id or "").strip()
     if not client_install_id:
@@ -152,19 +161,12 @@ def bootstrap_participant(client_install_id: str) -> dict[str, Any]:
 
     with get_connection() as conn:
         cursor = conn.cursor()
-        cursor.execute(
-            """
-            SELECT Id FROM Participants WHERE ClientInstallId = ?
-            """,
-            client_install_id,
-        )
-        existing = cursor.fetchone()
-        if existing:
-            progress = _load_progress(cursor, int(existing[0]))
+        participant_id = _find_participant_id(cursor, client_install_id)
+        if participant_id is not None:
+            progress = _load_progress(cursor, participant_id)
             if progress:
                 return progress
             # Participant exists but no trial — create one
-            participant_id = int(existing[0])
         else:
             code = _next_participant_code(cursor)
             # External QA selects the arm in Profile. Keep a deterministic
@@ -219,14 +221,10 @@ def get_progress(client_install_id: str) -> dict[str, Any] | None:
 
     with get_connection() as conn:
         cursor = conn.cursor()
-        cursor.execute(
-            "SELECT Id FROM Participants WHERE ClientInstallId = ?",
-            client_install_id,
-        )
-        row = cursor.fetchone()
-        if not row:
+        participant_id = _find_participant_id(cursor, client_install_id)
+        if participant_id is None:
             return None
-        return _load_progress(cursor, int(row[0]))
+        return _load_progress(cursor, participant_id)
 
 
 def update_participant_profile(
@@ -248,14 +246,9 @@ def update_participant_profile(
 
     with get_connection() as conn:
         cursor = conn.cursor()
-        cursor.execute(
-            "SELECT Id FROM Participants WHERE ClientInstallId = ?",
-            client_install_id,
-        )
-        row = cursor.fetchone()
-        if not row:
+        participant_id = _find_participant_id(cursor, client_install_id)
+        if participant_id is None:
             raise LookupError("participant not found")
-        participant_id = int(row[0])
 
         fn = first_name.strip() if isinstance(first_name, str) else None
         ln = last_name.strip() if isinstance(last_name, str) else None

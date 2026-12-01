@@ -8,7 +8,6 @@ RAW_WARMUP_SEC = 0.0
 POST_FILTER_TRIM_SEC = 3.0
 SIGNAL_START_OFFSET_SEC = RAW_WARMUP_SEC + POST_FILTER_TRIM_SEC
 REFRACTORY_MIN_SEC = 0.20
-REFRACTORY_IBI_FRAC = 0.30
 
 OUTLIER_MAD_SCALE = 4.0
 MIN_PEAK_PROMINENCE = 0.52
@@ -243,21 +242,6 @@ def peak_detection_window(duration_sec):
     start_sec = max(EDGE_GAP_SEC, SIGNAL_START_OFFSET_SEC)
     end_sec = max(start_sec, float(duration_sec) - EDGE_GAP_SEC)
     return start_sec, end_sec
-
-
-def peak_detection_window_local(video_duration_sec):
-    """Peak window mapped onto the returned (trimmed) signal timeline."""
-    video_lo, video_hi = peak_detection_window(video_duration_sec)
-    stable_duration = max(0.0, float(video_duration_sec) - SIGNAL_START_OFFSET_SEC)
-    return (
-        max(0.0, video_lo - SIGNAL_START_OFFSET_SEC),
-        min(stable_duration, max(0.0, video_hi - SIGNAL_START_OFFSET_SEC)),
-    )
-
-
-def filter_peaks_to_window(peaks_sec, duration_sec):
-    start_sec, end_sec = peak_detection_window(duration_sec)
-    return [p for p in peaks_sec if start_sec <= p <= end_sec]
 
 
 def compute_quality_metrics(

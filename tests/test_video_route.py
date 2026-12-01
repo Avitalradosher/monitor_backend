@@ -14,9 +14,8 @@ class VideoRouteTests(unittest.TestCase):
     def setUp(self):
         self.saved_paths = []
         self.video = types.ModuleType('video_edit')
-        self.video.get_video_duration_seconds = Mock(return_value=13.0)
 
-        def frames(path, target_duration):
+        def frames(path):
             self.saved_paths.append(path)
             self.assertTrue(Path(path).exists())
             return 30.0, [1.0] * 390, 13.0, 640, 480
@@ -28,10 +27,8 @@ class VideoRouteTests(unittest.TestCase):
             'stable_signal_duration_sec': 10.0,
             'find_peaks': [1.0, 2.0],
             'peaks_local_to_video': [4.0, 5.0],
-            'filter_peaks_to_window': [4.0, 5.0],
             'peaks_video_to_local': [1.0, 2.0],
             'compute_quality_metrics': {'peaks_count': 2, 'mean_hr_bpm': 60.0},
-            'peak_detection_window_local': (0.5, 9.5),
             'build_fake_peaks': [1.1, 2.1],
         }
         for name, result in methods.items():
@@ -55,6 +52,7 @@ class VideoRouteTests(unittest.TestCase):
             'video_edit': self.video, 'filter_and_peaks': self.signal,
             'session_timing': self.timing, 'ppg_quality.classifier': self.ml,
         }):
+            sys.modules.pop('video_service', None)
             spec.loader.exec_module(module)
         app = Flask(__name__)
         module.setup_video_route(app)

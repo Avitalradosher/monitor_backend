@@ -1,8 +1,8 @@
 # Monitor backend
 
-Flask API paired with `../monitor_frontend_current`. Two active areas share one app:
+Flask API paired with `../heart_monitor_frontend`. Two active areas share one app. See the [architecture diagram](docs/architecture.md).
 
-- Video processing: `video_route.py` → `video_edit.py` → `filter_and_peaks.py` → `ppg_quality/classifier.py`.
+- Video processing: `video_route.py` → `video_service.py`, which coordinates video decoding, signal processing, timing, and quality classification.
 - Experiment persistence: `experiment_routes.py` → `experiment_service.py` → `db.py` → Azure SQL.
 
 `server.py` registers `/process_video`, `/data/*`, and health endpoints `/` and `/health`. Deployment can keep using `server:app`.
