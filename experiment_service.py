@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import logging
+from secrets import choice
 from datetime import datetime, timezone
 from typing import Any
 
@@ -169,9 +170,7 @@ def bootstrap_participant(client_install_id: str) -> dict[str, Any]:
             # Participant exists but no trial — create one
         else:
             code = _next_participant_code(cursor)
-            # External QA selects the arm in Profile. Keep a deterministic
-            # default until an explicit selection is saved.
-            condition = "real"
+            condition = choice(("real", "control"))
             cursor.execute(
                 """
                 INSERT INTO Participants (ClientInstallId, ParticipantCode, Condition)
@@ -227,6 +226,25 @@ def get_progress(client_install_id: str) -> dict[str, Any] | None:
         return _load_progress(cursor, participant_id)
 
 
+def mark_research_admin(client_install_id: str) -> None:
+    if not isinstance(client_install_id, str) or not client_install_id.strip():
+        raise ValueError("client_install_id is required")
+
+    with get_connection() as conn:
+        cursor = conn.cursor()
+        cursor.execute(
+            """
+            UPDATE Participants
+            SET IsResearchAdmin = 1
+            OUTPUT INSERTED.Id
+            WHERE ClientInstallId = ?
+            """,
+            client_install_id.strip(),
+        )
+        if cursor.fetchone() is None:
+            raise LookupError("participant not found")
+
+
 def update_participant_profile(
     client_install_id: str,
     *,
@@ -235,14 +253,10 @@ def update_participant_profile(
     last_name: str | None = None,
     phone: str | None = None,
     age: int | None = None,
-    training_mode: str | None = None,
 ) -> dict[str, Any]:
     client_install_id = (client_install_id or "").strip()
     if not client_install_id:
         raise ValueError("client_install_id is required")
-
-    if training_mode is not None and training_mode not in ("ppg", "audio"):
-        raise ValueError("training_mode must be ppg or audio")
 
     with get_connection() as conn:
         cursor = conn.cursor()
@@ -297,12 +311,6 @@ def update_participant_profile(
             cursor.execute(
                 "UPDATE Participants SET Age = ? WHERE Id = ?",
                 age,
-                participant_id,
-            )
-        if training_mode is not None:
-            cursor.execute(
-                "UPDATE Participants SET Condition = ? WHERE Id = ?",
-                "control" if training_mode == "audio" else "real",
                 participant_id,
             )
         progress = _load_progress(cursor, participant_id)

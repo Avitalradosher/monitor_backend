@@ -14,7 +14,7 @@ Fresh databases can instead run [`sql/001_experiment_schema.sql`](../sql/001_exp
 
 `Participants` must include **`ClientInstallId`** (unique) — the app identity key.
 
-`Participants.Condition` (`real` | `control`) is stored on the server. During external QA, the Profile selector updates it via the neutral `training_mode` API field; the raw Condition column is not returned to the client.
+`Participants.Condition` (`real` | `control`) is stored on the server. Bootstrap assigns it randomly with equal probability when creating a participant. Existing assignments are retained. Progress exposes the corresponding `training_mode`.
 
 Compatible live nuances (no code change needed):
 - `Sessions.DurationSeconds` as `int` is fine
@@ -43,6 +43,7 @@ The App Service Python runtime must have **ODBC Driver 18 for SQL Server** insta
 | Method | Path | Body / query |
 |--------|------|----------------|
 | POST | `/data/bootstrap` | `{ "client_install_id": "<uuid>" }` |
+| POST | `/data/research-admin/activate` | `{ client_install_id, password }` |
 | GET | `/data/progress?client_install_id=<uuid>` | — |
 | POST | `/data/assessments` | `{ client_install_id, trial_id, phase, heartbeat_score?, questionnaire_score?, relax_mean_hr_bpm?, relax_hrv_rmssd?, relax_ibi_cv?, relax_duration_seconds?, relax_peaks_count? }` |
 | POST | `/data/sessions` | `{ client_install_id, trial_id, session_number, score, ... }` |
@@ -67,8 +68,8 @@ Prep, PRE, and POST are identical for both arms; only training sessions (trail 2
 
 Trail steps: `1` = PRE, `2–9` = sessions 1–8, `10` = POST.
 
-## Temporary external-QA group selection
+## Research administrator data
 
-Random assignment is disabled: new participants default to `Condition = real`. Existing assignments remain unchanged at bootstrap. `PATCH /data/participants/me` accepts optional `training_mode` (`ppg` or `audio`) and updates the identified participant's Condition (`real` or `control`). Invalid values return 400. Omitting the field leaves the assignment unchanged. No SQL migration is required.
+Apply [migration 005](../sql/005_research_admin.sql) and configure `RESEARCH_ADMIN_PASSWORD` in Azure App Service before deploying this backend. Release the updated app after the backend. Activation returns `is_research_admin: true` after marking the participant in SQL. The flag applies to existing and future records linked to that participant and remains set after the app exits administrator mode.
 
-The Profile selector is available in normal app builds and is independent of developer debug overrides. Saving a group does not reset existing trial progress or scores; mixed-group testing histories should be treated as QA data. Deploy the backend change with the frontend; the frontend requires the response to echo the chosen mode before considering the profile saved. Restore the intended allocation policy and remove the manual selector before study recruitment.
+Filter research exports with `Participants.IsResearchAdmin = 0`. Any QA records created before this feature require separate review. The administrator's training override lives in the app. A legacy `training_mode` value in a profile request is ignored.

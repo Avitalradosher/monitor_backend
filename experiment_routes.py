@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import hmac
 import logging
+import os
 from datetime import datetime
 from functools import wraps
 
@@ -12,6 +14,7 @@ from db import is_db_configured
 from experiment_service import (
     bootstrap_participant,
     get_progress,
+    mark_research_admin,
     replace_session_schedule,
     save_appreciation,
     save_assessment,
@@ -85,6 +88,33 @@ def bootstrap():
     except Exception:
         logger.exception("bootstrap failed")
         return jsonify({"error": "bootstrap_failed"}), 500
+
+
+@experiment_bp.route("/research-admin/activate", methods=["POST"])
+def activate_research_admin():
+    expected = os.environ.get("RESEARCH_ADMIN_PASSWORD")
+    if not expected:
+        return jsonify({"error": "research_admin_unavailable"}), 503
+
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify({"error": "invalid_request"}), 400
+    password = data.get("password")
+    if not isinstance(password, str) or not hmac.compare_digest(
+        password.encode("utf-8"), expected.encode("utf-8")
+    ):
+        return jsonify({"error": "invalid_password"}), 401
+
+    try:
+        mark_research_admin(data.get("client_install_id"))
+    except ValueError as exc:
+        return jsonify({"error": str(exc)}), 400
+    except LookupError:
+        return jsonify({"error": "participant_not_found"}), 404
+    except Exception:
+        logger.exception("Research admin activation failed")
+        return jsonify({"error": "activation_failed"}), 500
+    return jsonify({"is_research_admin": True}), 200
 
 
 @experiment_bp.route("/progress", methods=["GET"])
@@ -181,7 +211,6 @@ def patch_participant(data, client_id):
         last_name=data.get("last_name"),
         phone=data.get("phone"),
         age=int(age) if age is not None else None,
-        training_mode=data.get("training_mode"),
     )
 
 
