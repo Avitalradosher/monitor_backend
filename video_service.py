@@ -16,13 +16,16 @@ from session_timing import build_peak_window_metadata
 from ppg_quality.classifier import classify_signal_windows
 
 
+PEAK_DETECTION_TAIL_TRIM_SEC = 0.5
+
+
 class InvalidCountingWindow(ValueError):
     """The supplied counting offsets do not fit the recording."""
 
 
 def process_recording(
     video_path, recording_started_at, counting_start_sec, counting_end_sec, *,
-    include_vitals=True, diagnostics=None,
+    include_vitals=True, trim_peak_detection_tail=False, diagnostics=None,
 ):
     options = {"diagnostics": diagnostics} if diagnostics is not None else {}
     fps, intensities, processed_duration, width, height = process_video_frames(video_path, **options)
@@ -52,7 +55,23 @@ def process_recording(
 
     clean_signal, _filtered_signal = denoise_ppg(intensities, fps)
     stable_duration = stable_signal_duration_sec(clean_signal, fps)
-    peaks_local = find_peaks(clean_signal, fps)
+    has_cues = counting_start_sec is not None
+    window_lo_local = window_lo - SIGNAL_START_OFFSET_SEC
+    window_hi_local = window_hi - SIGNAL_START_OFFSET_SEC
+    first = int(round(window_lo_local * fps))
+    last = int(round(window_hi_local * fps))
+
+    peak_signal = clean_signal
+    tail_trim_samples = 0
+    if trim_peak_detection_tail and has_cues:
+        # Keep the entire measurement when the camera captured a shorter tail.
+        tail_trim_samples = min(
+            int(round(PEAK_DETECTION_TAIL_TRIM_SEC * fps)),
+            max(0, len(clean_signal) - last),
+        )
+        peak_signal = clean_signal[:len(clean_signal) - tail_trim_samples]
+
+    peaks_local = find_peaks(peak_signal, fps)
     peaks_video = peaks_local_to_video(peaks_local)
     real_peaks_video = [p for p in peaks_video if window_lo <= p <= window_hi]
     real_peaks = peaks_video_to_local(real_peaks_video)
@@ -67,23 +86,20 @@ def process_recording(
         include_vitals=include_vitals,
     )
 
-    window_lo_local = window_lo - SIGNAL_START_OFFSET_SEC
-    window_hi_local = window_hi - SIGNAL_START_OFFSET_SEC
     fake_peaks = build_fake_peaks(real_peaks, window_lo_local, window_hi_local)
     signal = [float(x) for x in clean_signal]
 
     # New clients classify the interval the participant actually counted.
     # Keep the returned signal on its existing trimmed-video timeline.
-    has_cues = counting_start_sec is not None
     if has_cues:
         pulse_metrics['duration_sec'] = round(window_hi - window_lo, 3)
-        first = int(round(window_lo_local * fps))
-        last = int(round(window_hi_local * fps))
         if diagnostics is not None:
             diagnostics.update(
                 processed_samples=len(clean_signal),
                 samples_before_window=first,
                 samples_after_window=len(clean_signal) - last,
+                peak_detection_tail_trim_samples=tail_trim_samples,
+                peak_detection_samples_after_window=len(peak_signal) - last,
             )
         ml_signal = clean_signal[max(0, first):min(len(clean_signal), last)]
         ml_peaks = [p - window_lo_local for p in real_peaks]

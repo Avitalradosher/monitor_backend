@@ -90,11 +90,31 @@ class VideoRouteTests(unittest.TestCase):
         response = self.upload(counting_start_sec='4.5', counting_end_sec='10.5')
         self.assertEqual(response.status_code, 200)
         self.signal.peaks_video_to_local.assert_called_once_with([5.0])
+        self.assertEqual(len(self.signal.find_peaks.call_args.args[0]), 300)
         self.assertEqual(response.get_json()['quality']['duration_sec'], 6.0)
         args = self.ml.classify_signal_windows.call_args.kwargs
         self.assertEqual(len(args['signal']), 180)
         self.assertEqual(args['duration_sec'], 6.0)
         self.assertEqual(response.get_json()['quality_window_origin_sec'], 4.5)
+
+    def test_tail_trim_only_changes_input_to_peak_detection(self):
+        for end, expected_detector_samples in [(12.0, 285), (12.8, 294)]:
+            with self.subTest(end=end):
+                self.signal.find_peaks.reset_mock()
+                self.ml.classify_signal_windows.reset_mock()
+                self.timing.build_peak_window_metadata.return_value = {
+                    'peak_window_start_sec': 3.5, 'peak_window_end_sec': end,
+                }
+                response = self.upload(
+                    counting_start_sec='3.5', counting_end_sec=str(end),
+                    trim_peak_detection_tail='true',
+                )
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(len(response.get_json()['signal']), 300)
+                detector_signal = self.signal.find_peaks.call_args.args[0]
+                self.assertEqual(len(detector_signal), expected_detector_samples)
+                quality_signal = self.ml.classify_signal_windows.call_args.kwargs['signal']
+                self.assertEqual(len(quality_signal), round((end - 3.5) * 30))
 
     def test_invalid_cue_interval_is_client_error_and_cleans_upload(self):
         self.timing.build_peak_window_metadata.side_effect = ValueError('Invalid cue interval')

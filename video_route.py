@@ -48,6 +48,7 @@ def setup_video_route(app):
                 request.form.get('counting_start_sec'),
                 request.form.get('counting_end_sec'),
                 include_vitals=request.form.get('include_vitals') != 'false',
+                trim_peak_detection_tail=request.form.get('trim_peak_detection_tail') == 'true',
                 **({'diagnostics': diagnostics} if diagnostics is not None else {}),
             )
             outcome = ("quality_rejected" if measurement["quality_label"] == "bad"
