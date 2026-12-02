@@ -77,9 +77,15 @@ def process_recording(
     has_cues = counting_start_sec is not None
     if has_cues:
         pulse_metrics['duration_sec'] = round(window_hi - window_lo, 3)
-        first = max(0, int(round(window_lo_local * fps)))
-        last = min(len(clean_signal), int(round(window_hi_local * fps)))
-        ml_signal = clean_signal[first:last]
+        first = int(round(window_lo_local * fps))
+        last = int(round(window_hi_local * fps))
+        if diagnostics is not None:
+            diagnostics.update(
+                processed_samples=len(clean_signal),
+                samples_before_window=first,
+                samples_after_window=len(clean_signal) - last,
+            )
+        ml_signal = clean_signal[max(0, first):min(len(clean_signal), last)]
         ml_peaks = [p - window_lo_local for p in real_peaks]
         ml_duration = window_hi - window_lo
     else:
