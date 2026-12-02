@@ -5,6 +5,9 @@ from datetime import datetime, timedelta, timezone
 from filter_and_peaks import SIGNAL_START_OFFSET_SEC, peak_detection_window
 
 
+CUE_BOUNDARY_TOLERANCE_SEC = 0.001
+
+
 def parse_recording_started_at(value):
     """Parse ISO-8601 UTC timestamp from the client, or None."""
     if not value or not str(value).strip():
@@ -30,8 +33,15 @@ def build_peak_window_metadata(duration_sec, recording_started_at=None,
             end_sec = float(counting_end_sec)
         except (TypeError, ValueError) as exc:
             raise ValueError('Both counting cue offsets must be numeric') from exc
+        duration_sec = float(duration_sec)
         if not (math.isfinite(start_sec) and math.isfinite(end_sec)
-                and SIGNAL_START_OFFSET_SEC <= start_sec < end_sec <= float(duration_sec)):
+                and math.isfinite(duration_sec)
+                and SIGNAL_START_OFFSET_SEC - CUE_BOUNDARY_TOLERANCE_SEC
+                <= start_sec < end_sec <= duration_sec + CUE_BOUNDARY_TOLERANCE_SEC):
+            raise ValueError('Counting cue interval is outside the usable video')
+        start_sec = max(start_sec, SIGNAL_START_OFFSET_SEC)
+        end_sec = min(end_sec, duration_sec)
+        if round(start_sec, 3) >= round(end_sec, 3):
             raise ValueError('Counting cue interval is outside the usable video')
     meta = {
         'peak_window_start_sec': round(start_sec, 3),

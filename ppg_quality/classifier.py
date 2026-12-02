@@ -19,6 +19,7 @@ from ppg_quality.model import TwoBranchCNN
 WINDOW_SEC = 10.0
 MODEL_PATH = Path(__file__).resolve().parent.parent / "models" / "ppg_quality_both.pt"
 THRESHOLD = 0.5
+WINDOW_ROUNDING_TOLERANCE_SEC = 0.001
 
 _model_bundle: dict | None = None
 
@@ -31,12 +32,12 @@ def quality_windows(duration_sec: float, window_sec: float = WINDOW_SEC) -> list
 
     windows: list[tuple[float, float]] = [(0.0, window_sec)]
     start = window_sec
-    while start + window_sec < duration_sec:
+    while start + window_sec < duration_sec - WINDOW_ROUNDING_TOLERANCE_SEC:
         windows.append((start, start + window_sec))
         start += window_sec
 
     last_start = duration_sec - window_sec
-    if last_start > windows[-1][0]:
+    if last_start > windows[-1][0] + WINDOW_ROUNDING_TOLERANCE_SEC:
         windows.append((last_start, duration_sec))
 
     return windows
@@ -119,7 +120,7 @@ def classify_signal_windows(
     """
     Classify stable PPG signal in 10-second windows.
 
-    Allow 0 bad windows for 1–3 parts, 1 for 4–5, and 2 for 6+.
+    Allow 0 bad windows for 1–2 parts, 1 for 3–4, and 2 nonconsecutive for 5+.
     Probability fields retain their worst-window meaning; use quality_label
     for acceptance, not a probability threshold on the aggregate.
     """
@@ -146,9 +147,12 @@ def classify_signal_windows(
             }
         )
 
-    bad_count = sum(w["label"] == "bad" for w in window_results)
-    allowed_bad = 2 if len(window_results) >= 6 else (1 if len(window_results) >= 4 else 0)
-    rejected = not window_results or bad_count > allowed_bad
+    bad_windows = [index for index, window in enumerate(window_results)
+                   if window["label"] == "bad"]
+    bad_count = len(bad_windows)
+    allowed_bad = 2 if len(window_results) >= 5 else (1 if len(window_results) >= 3 else 0)
+    adjacent_failures = bad_count == 2 and bad_windows[1] == bad_windows[0] + 1
+    rejected = not window_results or bad_count > allowed_bad or adjacent_failures
     overall_prob_good = min_prob_good if window_results else 0.0
 
     return {
