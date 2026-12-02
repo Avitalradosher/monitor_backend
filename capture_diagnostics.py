@@ -37,3 +37,29 @@ def frame_timing(timestamps_ms):
         "frame_interval_max_ms": finite(np.max(positive)),
         "duplicate_timestamps": int((intervals == 0).sum()),
     }
+
+
+def illumination_windows(red_means, red_near_ceiling, timestamps_ms, fps, *,
+                         timestamps_usable):
+    """Summarize the decoded red ROI before filtering or cropping the signal."""
+    if timestamps_usable:
+        elapsed = (np.asarray(timestamps_ms) - timestamps_ms[0]) / 1000
+    else:
+        elapsed = np.arange(len(red_means)) / fps
+
+    # Quarter-second resolution around startup, then one-second summaries.
+    starts = np.where(elapsed < 5, np.floor(elapsed * 4) / 4, np.floor(elapsed))
+    red_means = np.asarray(red_means)
+    red_near_ceiling = np.asarray(red_near_ceiling)
+    windows = []
+    for start in np.unique(starts[starts < 70]):
+        inside = starts == start
+        values = red_means[inside]
+        windows.append({
+            "start_sec": float(start),
+            "frames": len(values),
+            "red_mean": finite(values.mean()),
+            "red_std": finite(values.std()),
+            "red_near_ceiling_fraction": finite(red_near_ceiling[inside].mean()),
+        })
+    return windows

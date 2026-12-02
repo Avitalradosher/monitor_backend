@@ -1,7 +1,7 @@
 import cv2
 import numpy as np
 
-from capture_diagnostics import finite, frame_timing
+from capture_diagnostics import finite, frame_timing, illumination_windows
 
 
 def _read_metadata(cap):
@@ -56,6 +56,7 @@ def process_video_frames(input_path, target_duration=None, *, diagnostics=None):
 
         intensities = []
         timestamps_ms = [] if diagnostics is not None else None
+        red_near_ceiling = [] if diagnostics is not None else None
         while cap.isOpened():
             ret, frame = cap.read()
             if not ret:
@@ -63,7 +64,10 @@ def process_video_frames(input_path, target_duration=None, *, diagnostics=None):
             if timestamps_ms is not None:
                 timestamps_ms.append(cap.get(cv2.CAP_PROP_POS_MSEC))
             red_channel = frame[:, :, 2]  # OpenCV frames are BGR.
-            intensities.append(-np.mean(red_channel[mask]))
+            red_pixels = red_channel[mask]
+            intensities.append(-np.mean(red_pixels))
+            if red_near_ceiling is not None:
+                red_near_ceiling.append(np.mean(red_pixels >= 250))
     finally:
         cap.release()
 
@@ -85,6 +89,12 @@ def process_video_frames(input_path, target_duration=None, *, diagnostics=None):
             validation_duration_sec=finite(target_duration),
             red_mean=finite(-np.mean(intensities)),
             red_std=finite(np.std(intensities)),
+            red_near_ceiling_threshold=250,
+            illumination_timebase="frame_timestamps" if timing["timestamps_usable"] else "effective_fps",
+            illumination_windows=illumination_windows(
+                -np.asarray(intensities), red_near_ceiling, timestamps_ms, effective_fps,
+                timestamps_usable=timing["timestamps_usable"],
+            ),
             **timing,
         )
     return effective_fps, intensities, target_duration, frame_width, frame_height

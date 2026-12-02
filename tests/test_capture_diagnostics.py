@@ -1,6 +1,6 @@
 import unittest
 
-from capture_diagnostics import frame_timing
+from capture_diagnostics import frame_timing, illumination_windows
 
 
 class CaptureDiagnosticsTests(unittest.TestCase):
@@ -15,3 +15,20 @@ class CaptureDiagnosticsTests(unittest.TestCase):
         for timestamps in ([0, 0, 0], [0, 30, 20], [0, float("nan")]):
             with self.subTest(timestamps=timestamps):
                 self.assertEqual(frame_timing(timestamps), {"timestamps_usable": False})
+
+
+    def test_illumination_uses_video_time_and_groups_pixel_summaries(self):
+        windows = illumination_windows(
+            [230, 240, 250, 200, 220], [.1, .3, .8, 0, .2],
+            [100, 200, 400, 5200, 5900], 24, timestamps_usable=True,
+        )
+        self.assertEqual([window['start_sec'] for window in windows], [0, .25, 5])
+        self.assertEqual(windows[0]['frames'], 2)
+        self.assertEqual(windows[0]['red_mean'], 235)
+        self.assertEqual(windows[0]['red_std'], 5)
+        self.assertEqual(windows[0]['red_near_ceiling_fraction'], .2)
+
+    def test_illumination_can_use_decoded_frame_rate(self):
+        windows = illumination_windows([100, 120], [0, .2], [0, 0], 4,
+                                       timestamps_usable=False)
+        self.assertEqual([window['start_sec'] for window in windows], [0, .25])
