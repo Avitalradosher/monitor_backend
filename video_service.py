@@ -120,7 +120,6 @@ def process_recording(
             quality_prob_good=ml_quality["quality_prob_good"],
             quality_bad_windows=ml_quality["quality_bad_windows"],
             quality_allowed_bad_windows=ml_quality["quality_allowed_bad_windows"],
-            quality_windows=ml_quality["quality_windows"],
         )
 
     return {

@@ -138,7 +138,7 @@ class VideoRouteTests(unittest.TestCase):
                          for r in captured.records]
         self.assertNotEqual(first['id'], second['id'])
         self.assertEqual(first['outcome'], 'quality_rejected')
-        self.assertEqual(first['quality_windows'], [{'label': 'bad'}])
+        self.assertNotIn('quality_windows', first)
         self.assertEqual(first['processed_samples'], 300)
         self.assertEqual(first['samples_before_window'], 15)
         self.assertEqual(first['samples_after_window'], 15)

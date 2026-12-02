@@ -1,7 +1,7 @@
 import cv2
 import numpy as np
 
-from capture_diagnostics import finite, frame_timing, illumination_windows
+from capture_diagnostics import finite, frame_timing
 
 
 def _read_metadata(cap):
@@ -56,7 +56,6 @@ def process_video_frames(input_path, target_duration=None, *, diagnostics=None):
 
         intensities = []
         timestamps_ms = [] if diagnostics is not None else None
-        red_near_ceiling = [] if diagnostics is not None else None
         while cap.isOpened():
             ret, frame = cap.read()
             if not ret:
@@ -66,8 +65,6 @@ def process_video_frames(input_path, target_duration=None, *, diagnostics=None):
             red_channel = frame[:, :, 2]  # OpenCV frames are BGR.
             red_pixels = red_channel[mask]
             intensities.append(-np.mean(red_pixels))
-            if red_near_ceiling is not None:
-                red_near_ceiling.append(np.mean(red_pixels >= 250))
     finally:
         cap.release()
 
@@ -77,7 +74,6 @@ def process_video_frames(input_path, target_duration=None, *, diagnostics=None):
     effective_fps = _resolve_effective_fps(reported_fps, len(intensities), target_duration)
     effective_fps = round(float(effective_fps), 2)
     if diagnostics is not None:
-        timing = frame_timing(timestamps_ms)
         diagnostics.update(
             reported_fps=finite(reported_fps),
             effective_fps=finite(effective_fps),
@@ -89,12 +85,6 @@ def process_video_frames(input_path, target_duration=None, *, diagnostics=None):
             validation_duration_sec=finite(target_duration),
             red_mean=finite(-np.mean(intensities)),
             red_std=finite(np.std(intensities)),
-            red_near_ceiling_threshold=250,
-            illumination_timebase="frame_timestamps" if timing["timestamps_usable"] else "effective_fps",
-            illumination_windows=illumination_windows(
-                -np.asarray(intensities), red_near_ceiling, timestamps_ms, effective_fps,
-                timestamps_usable=timing["timestamps_usable"],
-            ),
-            **timing,
+            **frame_timing(timestamps_ms),
         )
     return effective_fps, intensities, target_duration, frame_width, frame_height
